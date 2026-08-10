@@ -2127,20 +2127,19 @@ function pushFeed(text){
 // WORLD's own aspect ratio — with a camera in play, what's on screen is a
 // VIEWPORT into the world, not the whole map, so the viewport should match
 // the canvas's shape, not the map's.
-// Below this CSS width, the arena panel counts as a "small screen" for
-// zoom-correction purposes — roughly the width a phone in portrait
-// actually gets after the stage's own padding, well under any realistic
-// desktop window. Above this width, the correction factor is capped at
-// 1 (a no-op), so desktop sizing is completely unchanged from before.
-var SCREEN_ZOOM_REF_WIDTH = 900;
-// Floor on how far the correction can zoom in, so the smallest phones
-// don't end up seeing SO little of the field that awareness of nearby
-// threats suffers more than the small-size problem it's fixing. 0.42 on
-// a ~375px-wide phone (SCREEN_ZOOM_REF_WIDTH*0.42 ≈ 378) works out to
-// roughly the narrowest common phone width being the point the floor
-// kicks in — narrower devices get the same 2.4x boost as that one,
-// rather than continuing to scale up indefinitely.
-var SCREEN_ZOOM_MIN_FACTOR = 0.42;
+// Mobile shows MORE of the world than desktop, not less — the opposite
+// of an earlier attempt here that zoomed IN on small screens to fix
+// characters rendering too small. That traded one problem for a worse
+// one, by explicit direction after asking: on a small screen where
+// precise reaction is already harder, seeing less of your surroundings
+// (nearby threats/prey) costs more than a smaller character does.
+// MOBILE_ZOOM_REF_WIDTH matches the CSS mobile breakpoint (same "is this
+// actually a phone" threshold the stacked layout switches on) — at or
+// below it, the camera's world-space span is doubled in both directions
+// (so roughly 4x the visible AREA, not just a wider strip); above it,
+// factor is 1 (a no-op), so desktop sizing is completely unchanged.
+var MOBILE_ZOOM_REF_WIDTH = 760;
+var MOBILE_ZOOM_OUT_FACTOR = 2;
 function fitCanvas(){
   var rect = arenaFrame.getBoundingClientRect();
   var pad = 10;
@@ -2158,7 +2157,7 @@ function fitCanvas(){
   // available right now — a phone rotated mid-match gets re-corrected
   // immediately, not left with whatever zoom the match happened to start at.
   if(G.camera.baseViewHalfWidth){
-    var zoomFactor = Math.min(1, Math.max(SCREEN_ZOOM_MIN_FACTOR, cssW/SCREEN_ZOOM_REF_WIDTH));
+    var zoomFactor = cssW <= MOBILE_ZOOM_REF_WIDTH ? MOBILE_ZOOM_OUT_FACTOR : 1;
     G.camera.viewHalfWidth = G.camera.baseViewHalfWidth * zoomFactor;
   }
   G.renderScale = canvas.width / (G.camera.viewHalfWidth*2);
