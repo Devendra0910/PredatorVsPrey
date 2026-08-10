@@ -1,0 +1,3269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>GRAVWELL — Mass Class 0–100</title>
+</head>
+<body>
+<style>
+/* GRAVWELL — deliberately single-theme: a mission-control HUD rendered on a dark
+   viewport bezel. This visual world (instrument panel, phosphor-style glass)
+   doesn't invert to a light ground, so no light-theme branch is defined here.
+   The arena the HUD frames is the one deliberate exception — it's drawn on
+   canvas (see drawArenaBg in the script below), not styled by this sheet,
+   and is intentionally light/whitish so the field itself reads closer to
+   agar.io while the HUD chrome around it stays dark. */
+
+@font-face {
+  font-family: 'Orbitron';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(data:font/woff2;base64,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) format('woff2');
+}
+
+:root{
+  --bg: #05070d;
+  --bg-1: #0a0e1c;
+  --bg-2: #121729;
+  --panel: rgba(16,21,38,.82);
+  --line: rgba(147,163,224,.16);
+  --line-strong: rgba(147,163,224,.30);
+  --ink: #eef1ff;
+  --ink-dim: #8a93bb;
+  --ink-faint: #565f85;
+  --accent: #ff6a3d;
+  --accent-ink: #2a0e04;
+  --accent-soft: rgba(255,106,61,.14);
+  --accent-2: #35e7c4;
+  --danger: #ff4f6d;
+  --font-display: 'Orbitron', ui-sans-serif, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  background: radial-gradient(120% 140% at 50% -10%, #101a33 0%, var(--bg) 55%, #020308 100%);
+  color: var(--ink);
+  font-family: var(--font-body);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+h1,h2,h3{ font-family: var(--font-display); text-wrap: balance; margin:0; }
+button{ font-family: var(--font-body); }
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
+
+#app{ position:relative; width:100vw; height:100vh; display:flex; flex-direction:column; }
+
+/* ---------- topbar ---------- */
+.topbar{
+  flex: 0 0 auto;
+  display:flex; align-items:center; gap:18px;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(12,16,30,.9), rgba(10,13,24,.6));
+}
+.brand{ display:flex; align-items:baseline; gap:10px; white-space:nowrap; }
+.brand-mark{ color:var(--accent); font-size: 18px; line-height:1; }
+.brand-name{ font-family: var(--font-display); font-weight:700; font-size: 18px; letter-spacing: 2px; }
+.brand-sub{ font-size: 10.5px; color: var(--ink-faint); letter-spacing: 1.5px; text-transform: uppercase; }
+.topbar-mid{ flex:1; display:flex; justify-content:center; align-items:center; gap:10px; }
+.hud-timer{
+  font-family: var(--font-display); font-weight:700; font-size: 26px;
+  letter-spacing: 2px; font-variant-numeric: tabular-nums;
+  color: var(--ink); padding: 3px 16px; border:1px solid var(--line-strong);
+  border-radius: 4px; background: rgba(0,0,0,.25);
+}
+.hud-timer.low{ color: var(--danger); border-color: rgba(255,79,109,.5); }
+.hud-points{
+  font-family: var(--font-display); font-weight:700; font-size: 15px;
+  letter-spacing: 1px; font-variant-numeric: tabular-nums;
+  color: #6d28d9; padding: 6px 14px; border:1px solid rgba(124,58,237,.35);
+  border-radius: 4px; background: #ffffff; box-shadow: 0 2px 10px rgba(0,0,0,.25);
+}
+.hud-power{
+  display:flex; align-items:center; gap:8px;
+  font-family: var(--font-mono); font-size:11px;
+  padding: 6px 12px; border:1px solid var(--line-strong); border-radius:4px;
+  background: rgba(0,0,0,.25); color: var(--ink);
+  cursor:pointer; user-select:none; -webkit-tap-highlight-color: transparent;
+}
+.hud-power:active{ filter:brightness(1.3); }
+.hud-power-key{
+  font-family: var(--font-display); font-weight:700; font-size:9.5px; letter-spacing:1px;
+  padding:2px 6px; border-radius:3px; background: var(--ink); color:#0a0d16;
+}
+.hud-power-name{ font-weight:700; white-space:nowrap; }
+.hud-power-bar{ width:56px; height:6px; border-radius:3px; background: rgba(255,255,255,.15); overflow:hidden; flex:0 0 auto; }
+/* Fill grows as the cooldown finishes, not as it depletes — an EMPTY bar
+   reading as "ready" would be backwards from every other cooldown UI
+   convention (empty = can't use yet, full = ready). Solid blue throughout
+   (matches the colorblind-safe start-screen progress bar) — "ready" is
+   NOT a color swap here on purpose: a same-hue fill turning some other
+   color for "go" is exactly the kind of color-only signal the progress
+   bar fix earlier this session was about avoiding. Readiness instead
+   shows as (1) the literal text appended in hud-power-name (see
+   renderHUD) and (2) a pulsing glow on the whole chip, a shape/motion
+   cue that doesn't depend on hue discrimination at all. */
+.hud-power-bar-fill{ height:100%; background:#2563eb; width:100%; transition: width .1s linear; }
+.hud-power.ready{ animation: hud-power-ready-pulse 1.1s ease-in-out infinite; }
+@keyframes hud-power-ready-pulse{
+  0%, 100% { box-shadow: 0 0 0 1px var(--line-strong); }
+  50% { box-shadow: 0 0 0 1px var(--line-strong), 0 0 10px 2px rgba(37,99,235,.9); }
+}
+.topbar-right{ display:flex; gap:8px; }
+.chip{
+  display:flex; align-items:center; gap:6px;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: .5px;
+  padding: 6px 10px; border:1px solid var(--line); border-radius:4px;
+  background: rgba(0,0,0,.2); color: var(--ink-dim); white-space:nowrap;
+}
+.chip b{ color: var(--ink); font-weight:600; }
+.chip .dot{ width:7px; height:7px; border-radius:50%; flex:0 0 auto; }
+.chip.zone-danger{ color: var(--danger); border-color: rgba(255,79,109,.5); }
+
+/* ---------- stage ---------- */
+.stage{ flex:1; display:flex; gap:14px; padding: 14px 18px 18px; min-height:0; }
+.arena-frame{
+  position:relative; flex:1; min-width:0;
+  display:flex; align-items:center; justify-content:center;
+  border:1px solid var(--line); border-radius:6px;
+  background: var(--bg-1);
+}
+.bracket{ position:absolute; width:22px; height:22px; border-color: var(--accent-2); opacity:.55; pointer-events:none; }
+.bracket.tl{ top:-1px; left:-1px; border-top:2px solid; border-left:2px solid; }
+.bracket.tr{ top:-1px; right:-1px; border-top:2px solid; border-right:2px solid; }
+.bracket.bl{ bottom:-1px; left:-1px; border-bottom:2px solid; border-left:2px solid; }
+.bracket.br{ bottom:-1px; right:-1px; border-bottom:2px solid; border-right:2px solid; }
+/* touch-action:none — without it, dragging a finger across the canvas to
+   steer fights the browser's own touch gestures (scroll, pull-to-refresh,
+   pinch), on top of the wheel/gesture preventDefault already blocking
+   trackpad pinch-zoom elsewhere in this file. */
+#arena{ display:block; cursor: crosshair; border-radius:4px; touch-action:none; }
+
+.kill-feed{
+  position:absolute; top:14px; left:14px; display:flex; flex-direction:column; gap:6px;
+  pointer-events:none; max-width: min(70%, 360px);
+}
+.feed-item{
+  font-family: var(--font-mono); font-size: 11.5px; letter-spacing:.3px;
+  color: var(--ink-dim); background: rgba(6,8,16,.72);
+  border-left: 2px solid var(--danger);
+  padding: 5px 9px; border-radius: 2px;
+  opacity:0; transform: translateX(-8px);
+  transition: opacity .25s ease, transform .25s ease;
+}
+.feed-item.show{ opacity:1; transform:translateX(0); }
+.feed-item.hide{ opacity:0; }
+
+.spectator-banner{
+  position:absolute; bottom:14px; left:50%; transform: translateX(-50%);
+  font-family: var(--font-mono); font-size: 12px; letter-spacing:.5px;
+  color: var(--danger); background: rgba(6,8,16,.8); border:1px solid rgba(255,79,109,.4);
+  padding: 7px 14px; border-radius: 4px; opacity:0; transition: opacity .3s ease;
+  pointer-events:none; white-space:nowrap;
+}
+.spectator-banner.show{ opacity:1; }
+
+.minimap-wrap{
+  position:absolute; bottom:14px; right:14px;
+  border:1px solid var(--line-strong); border-radius:6px;
+  background: var(--panel); backdrop-filter: blur(8px);
+  padding:4px; pointer-events:none; box-shadow: 0 4px 18px rgba(0,0,0,.35);
+}
+#minimap{ display:block; width:190px; height:119px; border-radius:3px; } /* 190:119 matches WORLD's own ~1.6:1 aspect ratio */
+.minimap-label{
+  position:absolute; top:2px; left:7px;
+  font-family: var(--font-mono); font-size:9px; letter-spacing:1.5px;
+  color: var(--ink-faint); text-transform:uppercase; text-shadow: 0 1px 2px rgba(0,0,0,.6);
+}
+
+/* ---------- rail (leaderboard) ---------- */
+.rail{
+  flex: 0 0 240px; display:flex; flex-direction:column; min-height:0;
+  background: var(--panel); border:1px solid var(--line); border-radius:6px;
+  backdrop-filter: blur(8px); overflow:hidden;
+}
+.rail h2{
+  font-size: 11px; letter-spacing: 2px; text-transform:uppercase;
+  color: var(--ink-faint); padding: 12px 14px 8px; font-family: var(--font-body); font-weight:700;
+}
+.rail-scroll{ flex:1; overflow-y:auto; padding: 0 8px 10px; }
+.rail-group-label{ font-size:9.5px; letter-spacing:1.5px; color: var(--ink-faint); padding: 8px 6px 4px; text-transform:uppercase; }
+.rail-row{
+  display:flex; align-items:center; gap:8px; padding: 6px 6px; border-radius:4px;
+  font-size:12.5px;
+}
+.rail-row .rank{ font-family: var(--font-mono); font-size:10.5px; color: var(--ink-faint); width:24px; flex:0 0 auto; }
+.rail-row .swatch{ width:16px; height:16px; border-radius:50%; flex:0 0 auto; box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); }
+.rail-row .num{ font-family: var(--font-mono); font-weight:700; width:26px; text-align:right; flex:0 0 auto; }
+/* stat group: three fixed-width chips (points/radius/speed) instead of one
+   free-flowing text string — a loose string shifts left/right row to row
+   as the digit count changes ("P3" vs "P12"), which read as misaligned,
+   jittery columns while scrolling past a long list. Fixed widths + a
+   monospace font make every row's P/R/S line up in real columns. */
+.rail-row .stat{ margin-left:auto; display:flex; gap:4px; flex:0 0 auto; }
+.rail-row .chip{
+  font-family: var(--font-mono); font-size:10px; font-weight:700;
+  padding:2px 4px; border-radius:3px; text-align:center; flex:0 0 auto;
+  white-space:nowrap; box-sizing:border-box;
+  background:#eef1f8; color:#10141f; /* light chip, dark text — pops against the dark rail regardless of row state */
+}
+/* min-width (not width) so an unusually large point total isn't clipped —
+   still lines up as real columns for the vast majority of rows, which is
+   what actually matters while scrolling a 101-row list. */
+.rail-row .chip-p{ min-width:32px; }
+.rail-row .chip-r{ min-width:36px; }
+.rail-row .chip-s{ min-width:40px; }
+.rail-row.dead{ opacity:.4; }
+.rail-row.dead .chip{ background:#c7cbd6; } /* dimmed light chip, still light/dark contrast, not the row's own translucent dark dimming */
+.rail-row.dead .num{ text-decoration: line-through; }
+.rail-row.you{ background: var(--accent-soft); box-shadow: inset 0 0 0 1px rgba(255,106,61,.4); }
+
+/* ---------- overlays ---------- */
+.overlay{
+  position:absolute; inset:0; z-index:10;
+  display:flex; align-items:center; justify-content:center;
+  background: radial-gradient(120% 140% at 50% -10%, #101a33 0%, var(--bg) 55%, #020308 100%);
+  padding: 24px;
+}
+.overlay[hidden]{ display:none; }
+.overlay--transparent{ background: rgba(3,4,9,.55); backdrop-filter: blur(2px); }
+
+.panel-card{
+  width:100%; max-width: 860px; max-height:100%; overflow:auto;
+  border:1px solid var(--line); border-radius:8px; background: var(--panel);
+  backdrop-filter: blur(10px); padding: 34px 38px 30px;
+}
+
+.eyebrow{ font-size:11px; letter-spacing:3px; text-transform:uppercase; color: var(--accent-2); margin-bottom:8px; font-weight:600; }
+.title-lg{ font-family: var(--font-display); font-weight:700; font-size: clamp(28px,4vw,42px); letter-spacing:3px; color: var(--ink); }
+.title-lg .accent{ color: var(--accent); }
+.lede{ color: var(--ink-dim); font-size: 14.5px; line-height:1.6; max-width: 60ch; margin-top:10px; }
+
+/* 101 classes won't fit as a card grid — a slider with a live preview
+   scales to any count and reads faster than scanning a wall of cards. */
+.class-picker{
+  margin: 26px 0 20px; padding: 20px 22px; border:1px solid var(--line);
+  border-radius:6px; background: rgba(0,0,0,.22);
+}
+.picker-preview{ display:flex; align-items:center; gap:16px; margin-bottom:18px; }
+.picker-dot{
+  border-radius:50%; flex:0 0 auto; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3);
+  transition: width .1s ease, height .1s ease, background .1s ease;
+}
+.picker-info{ min-width:0; }
+.picker-num{ font-family: var(--font-display); font-weight:700; font-size:22px; color: var(--ink); }
+.picker-stats{ font-family: var(--font-mono); font-size:12px; color: var(--ink-dim); margin-top:4px; }
+.picker-trait{ font-size:12px; color: var(--ink-faint); margin-top:6px; line-height:1.4; max-width:56ch; }
+.picker-power{
+  font-size:12px; color: var(--ink-dim); margin-top:6px; line-height:1.4; max-width:56ch;
+  padding:6px 10px; border-radius:4px; border:1px solid rgba(37,99,235,.35); background: rgba(37,99,235,.08);
+}
+.picker-power b{ color:#2563eb; }
+.picker-slider{
+  -webkit-appearance:none; appearance:none; width:100%; height:6px; border-radius:3px;
+  background: linear-gradient(90deg, hsl(178 70% 50%), hsl(42 82% 56%), hsl(350 66% 56%));
+  outline: none; cursor:pointer;
+}
+.picker-slider::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none; width:20px; height:20px; border-radius:50%;
+  background: var(--ink); border:3px solid var(--accent); cursor:pointer;
+}
+.picker-slider::-moz-range-thumb{
+  width:20px; height:20px; border-radius:50%; background: var(--ink); border:3px solid var(--accent); cursor:pointer;
+}
+.picker-slider:focus-visible{ outline:2px solid var(--accent-2); outline-offset:3px; }
+.picker-ticks{
+  display:flex; justify-content:space-between; margin-top:6px;
+  font-family: var(--font-mono); font-size:10px; color: var(--ink-faint);
+}
+
+/* Was a single flex row cramming label + a 6px sliver + caption side by
+   side — the fill bar itself ended up so thin and squeezed (max-width
+   220px inside a flex row) that "how much of this level is done" was easy
+   to miss entirely. Stacked layout now: label/percent on top, a full-
+   width 12px bar of its own line, caption below — the fill is the same
+   underlying number, just actually visible as the primary thing here. */
+.picker-progress{
+  margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid var(--line);
+  font-family: var(--font-mono); font-size:11.5px; color: var(--ink-dim);
+}
+.picker-progress b{ color: var(--accent-2); font-weight:700; }
+.picker-progress-top{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:8px; }
+.picker-progress-pct{ font-weight:700; color: #2563eb; font-size:13px; } /* matches the fill's solid blue, not --accent-2 (teal) — one consistent color for "progress" across the whole widget */
+/* Colorblind-safe: the teal-to-cyan gradient this replaced relied on a
+   fill color that can read as barely-different-from-empty for several
+   color vision deficiencies (teal/cyan sit close to gray in reduced
+   color discrimination, and a gradient adds a second judgment call —
+   "which shade counts as the edge?" — on top of that). Fixed with three
+   independent, non-color signals instead of leaning on hue at all: (1) a
+   SOLID blue fill — blue is the one primary largely unaffected by the two
+   most common forms of color blindness (protanopia/deuteranopia, both
+   red-green) — chosen specifically instead of teal/green/red; (2) a
+   visible border on the fill's own edge, so the boundary is a real line
+   you can see by shape/contrast even if the two fill colors read as
+   similar; (3) the track itself now has a real border/shadow so it never
+   depends on a color difference from its surroundings to register as "a
+   bar." The %/pts text already printed above and below it was already
+   the fully accessible source of truth regardless of any of this.
+*/
+.picker-progress-bar{
+  width:100%; height:12px; border-radius:6px; background: rgba(0,0,0,.3);
+  overflow:hidden; box-shadow: inset 0 1px 3px rgba(0,0,0,.35);
+  border: 1px solid var(--line-strong);
+}
+.picker-progress-bar-fill{
+  height:100%; border-radius:6px;
+  background: #2563eb; /* solid blue, not a gradient — one unambiguous fill color */
+  border-right: 2px solid #dbeafe; /* bright edge marker so the fill boundary reads by contrast/shape, not hue */
+  box-sizing: border-box;
+  transition: width .25s ease;
+}
+.picker-progress-sub{ margin-top:6px; }
+.picker-locked{
+  margin-top:14px; font-size:12.5px; color: var(--ink-dim); line-height:1.5;
+  padding:10px 12px; border:1px solid var(--line); border-radius:4px; background: rgba(0,0,0,.18);
+}
+.picker-locked b{ color: var(--ink); }
+
+.progress-reset-row{ margin-top:14px; display:flex; gap:12px; flex-wrap:wrap; }
+.progress-reset-row .btn{ flex:1 1 auto; }
+
+.legend-row{
+  display:flex; flex-wrap:wrap; gap:18px; margin: 4px 0 24px;
+  padding-top:18px; border-top:1px solid var(--line);
+}
+.legend-item{ font-size:12px; color: var(--ink-dim); display:flex; gap:8px; align-items:baseline; }
+.legend-item b{ color: var(--ink); font-family: var(--font-mono); font-weight:700; font-size:11px; }
+
+.btn{
+  font-family: var(--font-display); font-weight:700; letter-spacing:2px; font-size:13px;
+  text-transform:uppercase; color: var(--accent-ink); background: var(--accent);
+  border:none; border-radius:4px; padding: 13px 26px; cursor:pointer;
+  transition: filter .12s ease, transform .08s ease;
+}
+.btn:hover{ filter:brightness(1.08); }
+.btn:active{ transform: translateY(1px); }
+.btn:disabled{ background: var(--bg-2); color: var(--ink-faint); cursor:not-allowed; }
+.btn.ghost{ background:transparent; color:var(--ink); border:1px solid var(--line-strong); }
+.btn.ghost:hover{ border-color: var(--accent-2); }
+.btn.teal{ background: var(--accent-2); color: #ffffff; }
+.btn.danger{ background: var(--danger); color: #ffffff; }
+
+.foot-row{ display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+
+/* ---------- home / how-to-play / end screens: light theme, scoped ---------- */
+/* The rest of the chrome (topbar, rail, countdown) stays the dark HUD
+   theme by design — only screens carrying .overlay--light switch
+   (the home/start screen, the how-to-play screen it opens, and the
+   match-complete results screen).
+   Redefining the shared --ink/--panel/--line tokens inside .overlay--light
+   is enough to re-theme every rule elsewhere in this sheet that already
+   reads color from them (title, lede, legend, picker text, buttons, hint
+   text) without duplicating those rules — only the handful that use a
+   hardcoded rgba(0,0,0,...) instead of a token need an explicit override
+   below, since those don't cascade. */
+.overlay--light{
+  background: linear-gradient(180deg, #f6f8fc 0%, #eef1f8 100%);
+  --panel: #ffffff;
+  --line: rgba(15,23,42,.10);
+  --line-strong: rgba(15,23,42,.22);
+  --ink: #10141f;
+  --ink-dim: #4b5265;
+  --ink-faint: #8a90a3;
+  --accent-2: #0d9488; /* the dark theme's --accent-2 (#35e7c4) is a pale
+    light teal — reads fine on near-black, disappears on white as text, so
+    it's swapped for a deeper teal here specifically for this light scope */
+  --accent-soft: rgba(255,106,61,.10);
+}
+.overlay--light .panel-card{ box-shadow: 0 12px 40px rgba(15,23,42,.10); }
+.overlay--light .class-picker{ background: rgba(15,23,42,.035); }
+.overlay--light .picker-progress-bar{ background: rgba(15,23,42,.12); border-color: rgba(15,23,42,.25); }
+.overlay--light .picker-locked{ background: rgba(15,23,42,.035); }
+.overlay--light .picker-dot{ box-shadow: inset 0 0 0 1px rgba(15,23,42,.15); }
+
+/* how-to-play content grid */
+.howto-grid{
+  display:grid; grid-template-columns: repeat(2, 1fr); gap:18px 28px;
+  margin: 22px 0 24px;
+}
+@media (max-width: 640px){ .howto-grid{ grid-template-columns: 1fr; } }
+.howto-item{ display:flex; gap:12px; align-items:flex-start; }
+.howto-badge{
+  flex:0 0 auto; width:30px; height:30px; border-radius:7px;
+  display:flex; align-items:center; justify-content:center;
+  background: var(--accent-soft); color: var(--accent);
+  font-family: var(--font-display); font-weight:700; font-size:13px;
+}
+.howto-item h3{
+  font-family: var(--font-display); font-weight:700; font-size:13px;
+  letter-spacing:1px; text-transform:uppercase; color: var(--ink); margin:2px 0 4px;
+}
+.howto-item p{ font-size:13px; line-height:1.55; color: var(--ink-dim); margin:0; }
+
+/* countdown */
+.countdown-num{
+  font-family: var(--font-display); font-weight:700; color: var(--ink);
+  font-size: min(30vw, 220px); line-height:1; letter-spacing: 4px;
+  text-shadow: 0 0 60px rgba(255,106,61,.5);
+  animation: pop .8s ease both;
+}
+@keyframes pop{ 0%{ transform:scale(.4); opacity:0;} 55%{ transform:scale(1.08); opacity:1;} 100%{ transform:scale(1); opacity:1;} }
+
+/* end screen */
+.result-headline{ font-family: var(--font-display); font-weight:700; font-size: clamp(20px,2.6vw,28px); letter-spacing:1px; color:var(--ink); text-wrap:balance; }
+.result-sub{ color: var(--ink-dim); font-size: 13.5px; margin-top:8px; }
+.table-wrap{ overflow-x:auto; overflow-y:auto; max-height: 50vh; margin: 22px 0 24px; border:1px solid var(--line); border-radius:6px; }
+.table-wrap thead th{ position: sticky; top: 0; background: var(--panel); backdrop-filter: blur(10px); z-index: 1; }
+table.results{ width:100%; border-collapse:collapse; font-size:13.5px; min-width:520px; }
+table.results th{
+  text-align:left; font-size:10.5px; letter-spacing:1.5px; text-transform:uppercase;
+  color: var(--ink-faint); font-weight:600; padding:10px 14px; border-bottom:1px solid var(--line);
+}
+/* Explicit color here, not just inherited — table.results td had none, so
+   Class/Points text was silently inheriting <body>'s computed color: it
+   resolves to the DARK-CHROME theme's pale --ink (#eef1ff) at <body>
+   itself, and plain CSS inheritance passes that already-resolved value
+   straight down — redefining --ink further down inside .overlay--light
+   only affects elements that reference var(--ink) themselves, not ones
+   just inheriting a color already computed above that redefinition.
+   Nearly invisible pale text on this table's white background. th and
+   td.rank already referenced var(--ink-faint)/var(--ink) explicitly,
+   which is why only Class/Points (no such reference) looked washed out. */
+table.results td{ padding:9px 14px; border-bottom:1px solid var(--line); font-family: var(--font-mono); color: var(--ink); }
+table.results tr:last-child td{ border-bottom:none; }
+table.results tr.you td{ background: var(--accent-soft); }
+table.results td.rank{ color: var(--ink-faint); }
+table.results td.score{ font-family: var(--font-display); font-weight:700; font-size:15px; }
+.status-pill{
+  display:inline-block; font-size:10px; letter-spacing:1px; text-transform:uppercase;
+  padding: 3px 8px; border-radius: 3px; font-family: var(--font-body); font-weight:700;
+}
+.status-pill.alive{ background: rgba(53,231,196,.15); color: var(--accent-2); }
+.status-pill.out{ background: rgba(255,79,109,.14); color: var(--danger); }
+.class-chip{ display:inline-flex; align-items:center; gap:8px; }
+.class-chip .dot{ width:12px; height:12px; border-radius:50%; }
+
+@media (max-width: 760px){
+  .rail{ display:none; }
+  .panel-card{ padding: 24px 20px; }
+  .brand-sub{ display:none; }
+  #minimap{ width:130px; height:81px; }
+  /* hud-power doubles as the touch power button here — a fingertip needs
+     a bigger, easier target than a mouse cursor does. */
+  .hud-power{ padding: 10px 14px; }
+  .hud-power-key{ font-size:11px; padding:3px 8px; }
+}
+</style>
+
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">&#9679;</span>
+      <span class="brand-name">GRAVWELL</span>
+      <span class="brand-sub">MASS CLASS 0&ndash;100</span>
+    </div>
+    <div class="topbar-mid">
+      <div class="hud-points" id="hudPoints">0 PTS</div>
+      <div class="hud-timer" id="hudTimer">05:00</div>
+      <div class="hud-power" id="hudPower">
+        <span class="hud-power-key">SPACE/TAP</span>
+        <span class="hud-power-name" id="hudPowerName">&mdash;</span>
+        <span class="hud-power-bar"><span class="hud-power-bar-fill" id="hudPowerFill"></span></span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="chip" id="chipClass"><span class="dot" style="background:var(--ink-faint)"></span><span>CLASS &mdash;</span></div>
+      <div class="chip" id="chipZone">ZONE 30s</div>
+      <div class="chip" id="chipDown">0 / 100 DOWN</div>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="arena-frame" id="arenaFrame">
+      <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
+      <canvas id="arena"></canvas>
+      <div class="kill-feed" id="feed"></div>
+      <div class="spectator-banner" id="spectatorBanner"></div>
+      <div class="minimap-wrap" id="minimapWrap">
+        <span class="minimap-label">Field Map</span>
+        <canvas id="minimap"></canvas>
+      </div>
+    </div>
+    <aside class="rail">
+      <h2>Field Status</h2>
+      <div class="rail-scroll" id="railScroll"></div>
+    </aside>
+  </main>
+
+  <!-- START -->
+  <div class="overlay overlay--light" id="startOverlay">
+    <div class="panel-card">
+      <div class="eyebrow">Solo Match &middot; 5:00 &middot; Bounded Field</div>
+      <h1 class="title-lg">GRAV<span class="accent">WELL</span></h1>
+      <p class="lede">Pick a class and survive the field. Bigger is safer but slower &mdash; eat smaller classes, avoid bigger ones.</p>
+
+      <div class="class-picker">
+        <div class="picker-progress" id="pickerProgress"></div>
+        <div class="picker-preview">
+          <span class="picker-dot" id="pickerDot"></span>
+          <div class="picker-info">
+            <div class="picker-num" id="pickerNum">CLASS 50</div>
+            <div class="picker-stats" id="pickerStats">SPD 2.0 &middot; RAD 51</div>
+            <div class="picker-trait" id="pickerTrait">&nbsp;</div>
+            <div class="picker-power" id="pickerPower">&nbsp;</div>
+          </div>
+        </div>
+        <input type="range" class="picker-slider" id="pickerSlider" min="0" max="100" step="1" value="50" aria-label="Mass class, 0 to 100">
+        <div class="picker-ticks" id="pickerTicks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+        <div class="picker-locked" id="pickerLocked" hidden>Only <b>Class 0</b> is unlocked. Win matches to earn points — unlocking the next class costs more each time (100, 200, 300&hellip;).</div>
+      </div>
+
+      <div class="legend-row">
+        <div class="legend-item"><b>MOVE</b> drag the cursor, or WASD / arrows</div>
+        <div class="legend-item"><b>EAT</b> overlap anything smaller and hold it</div>
+        <div class="legend-item"><b>SURVIVE</b> anything bigger is hunting you</div>
+      </div>
+
+      <div class="foot-row">
+        <div class="result-sub" id="selectedHint">Class 50 selected.</div>
+        <button class="btn" id="startBtn">Enter the Field</button>
+      </div>
+      <div class="progress-reset-row">
+        <button class="btn teal" id="howToPlayBtn" type="button">How to play</button>
+        <button class="btn danger" id="resetProgressBtn" type="button">Reset unlock progress</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW TO PLAY -->
+  <div class="overlay overlay--light" id="howToPlayOverlay" hidden>
+    <div class="panel-card">
+      <div class="eyebrow">How To Play</div>
+      <h1 class="title-lg">GRAV<span class="accent">WELL</span> BASICS</h1>
+      <p class="lede">Everything you need before your first match.</p>
+
+      <div class="howto-grid">
+        <div class="howto-item">
+          <span class="howto-badge">1</span>
+          <div><h3>Move</h3><p>Drag the cursor, or steer with WASD / arrow keys.</p></div>
+        </div>
+        <div class="howto-item">
+          <span class="howto-badge">2</span>
+          <div><h3>Eat</h3><p>Overlap anything smaller than you and hold it &mdash; a ring fills in as the kill lands. Break away before it completes and it doesn't count.</p></div>
+        </div>
+        <div class="howto-item">
+          <span class="howto-badge">3</span>
+          <div><h3>Survive</h3><p>Anything bigger than you is actively hunting. Smaller classes are always faster &mdash; use it to get away.</p></div>
+        </div>
+        <div class="howto-item">
+          <span class="howto-badge">4</span>
+          <div><h3>The zone</h3><p>Every 30s a green safe zone appears somewhere on the map. Anyone still in the red when the timer hits zero is eliminated &mdash; and it shrinks every cycle, so keep moving toward it.</p></div>
+        </div>
+        <div class="howto-item">
+          <span class="howto-badge">5</span>
+          <div><h3>The boundary</h3><p>Once a zone cycle passes, the old red area hardens into a solid wall. The playable map physically shrinks as the match goes on &mdash; you can't wander back into it.</p></div>
+        </div>
+        <div class="howto-item">
+          <span class="howto-badge">6</span>
+          <div><h3>The minimap</h3><p>Bottom-right corner: the whole map, the current red/green zone, your glowing position marker, and the box showing what your camera sees right now.</p></div>
+        </div>
+        <div class="howto-item">
+          <span class="howto-badge">7</span>
+          <div><h3>Gold hexagons</h3><p>Speed pickups anyone can grab &mdash; player or AI. Each one permanently adds +0.01 to +0.05 speed, one-time only, gone once taken.</p></div>
+        </div>
+        <div class="howto-item">
+          <span class="howto-badge">8</span>
+          <div><h3>Violet triangles</h3><p>Anyone can grab them &mdash; player or AI. Worth (grabber's class + 1) points, so bigger classes earn more per triangle &mdash; the number shown inside each triangle is what YOU would get for it right now. Only your own grabs count toward your progression points.</p></div>
+        </div>
+        <div class="howto-item">
+          <span class="howto-badge">9</span>
+          <div><h3>Unlocking classes</h3><p>You start with only Class 0 available. Points from triangles permanently unlock the next class for future matches &mdash; each class costs more than the last: 100 pts for Class 1, 200 more for Class 2, 300 more for Class 3, and so on (+100 pts per level).</p></div>
+        </div>
+        <div class="howto-item">
+          <span class="howto-badge">10</span>
+          <div><h3>Winning</h3><p>The smallest surviving class ranks highest. Be the sole survivor and it's an outright win &mdash; "Apex Mass."</p></div>
+        </div>
+        <div class="howto-item">
+          <span class="howto-badge">11</span>
+          <div><h3>Your class power</h3><p>Every class has its own active power &mdash; press <b>SPACE</b> to use it. Gravity Wells that haul prey toward you, Supernovas that blast everything away, a Feeding Frenzy that instantly clears everything smaller nearby, full-on freezes, vanishing acts, and more &mdash; each with its own cooldown shown next to the match timer. Weaker classes get a weaker version back FAST; stronger classes get a stronger one back SLOW. Check the picker below before you start &mdash; it shows exactly what your selected class does.</p></div>
+        </div>
+        <div class="howto-item">
+          <span class="howto-badge">12</span>
+          <div><h3>Points are on the line</h3><p>Getting eaten costs you &mdash; whoever catches you takes half of the points you've grabbed this match. Landing a kill pays out the same way: eat someone and half of THEIR points become yours. AI plays for points too, so every kill is also a points fight, not just survival.</p></div>
+        </div>
+      </div>
+
+      <div class="foot-row">
+        <div class="result-sub">Ready when you are.</div>
+        <button class="btn ghost" id="howToPlayBackBtn">Back to Start</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- COUNTDOWN -->
+  <div class="overlay overlay--transparent" id="countdownOverlay" hidden>
+    <div class="countdown-num" id="countdownNum">3</div>
+  </div>
+
+  <!-- END -->
+  <div class="overlay overlay--light" id="endOverlay" hidden>
+    <div class="panel-card">
+      <div class="eyebrow" id="endEyebrow">Match Complete</div>
+      <h1 class="result-headline" id="resultHeadline">&mdash;</h1>
+      <p class="result-sub" id="resultSub">&mdash;</p>
+
+      <div class="table-wrap">
+        <table class="results">
+          <thead><tr><th>Rank</th><th>Class</th><th>Status</th><th>Points</th></tr></thead>
+          <tbody id="resultsBody"></tbody>
+        </table>
+      </div>
+
+      <div class="foot-row">
+        <div class="result-sub">Ranked by points grabbed this match (triangles collected) — ties broken by elimination order, survivors first.</div>
+        <button class="btn" id="againBtn">Play Again</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------------- config ---------------- */
+// 101 classes (0-100), on a ~11:1 radius ratio (1 to 11 world units) —
+// gentler than the ~100:1 (1 to 101) an earlier version used, same class
+// count either way. RADIUS_SCALE is picked, not guessed: total scaled
+// circle area across all 101 classes is ~39.7M px² at RADIUS_SCALE 53
+// (vs ~39.4M px² at RADIUS_SCALE 6 under the old 1-101 range) — the same
+// packing footprint as before, just redistributed over a gentler size
+// curve.
+var NUM_CLASSES = 100; // classes are 0..NUM_CLASSES inclusive
+// WORLD pulled back down, 500,000x500,000 -> 300,000x300,000 (still
+// square) — 500k produced a striking result (classes 70-89 as a plateau,
+// 0-40 AND class 100 both locked out entirely) but crossing time at that
+// size (~308s) was more than the whole 180s match; 300k brings crossing
+// time back to ~184.6s at SPEED_SCALE 1625 — right at the match length,
+// not multiples of it — while keeping EAT_OVERLAP_FRACTION/EAT_DWELL_TIME
+// at 0 (instant kill) and ZONE_GREEN_FRACTION at its steep 0.50 shrink.
+var WORLD = { w: 300000, h: 300000 };
+var RADIUS_SCALE = 53;
+var SPEED_SCALE = 1625;
+// Extended 180s -> 300s (3min -> 5min) specifically so the 70% zone shrink
+// gets 10 cycles instead of 6 — same gentle per-cycle rate, but the final
+// zone lands at ~2.8% of WORLD instead of stopping at 11.8%, forcing real
+// late-match attrition (more time for eating too) without touching the
+// phase-0 reachability fix at all, which only depends on the first 30s
+// cycle regardless of total match length. Addresses class 100 (and other
+// large classes) almost never winning outright once average survivor
+// count climbed to ~7.7 under the plain 70%/180s combination.
+var GAME_DURATION = 300;
+var MIN_GAP = 40;
+// Fixed decorative waypoints, one per jittered grid cell — purely visual,
+// no collision or gameplay interaction of any kind. At this world size the
+// background grid lines alone (drawArenaBg) don't give a real sense of
+// distance or location while traveling since they're featureless and
+// repeat identically forever; a landmark passed roughly every CELL world
+// units gives something concrete to gauge progress and position against.
+// Jittered-grid placement (one random position per cell) rather than pure
+// uniform random so they end up roughly evenly spread across the whole
+// map, with no huge empty gaps or accidental clusters either. Cell size
+// was tightened from an original 3500 (693 landmarks) down to 2200 (1749
+// landmarks) so more of them are actually in view at once, at the cost of
+// each one being individually less special.
+var LANDMARK_CELL = 2200;
+// Speed-bonus pickups: hexagons scattered around the world (functional,
+// not decorative like landmarks). One-time: the first entity (player or
+// AI) to touch one permanently adds a random SPEED_BONUS_MIN-MAX amount to
+// its own raw speedUnit, then the hex is gone for good — no respawning.
+// 9,375 world units per cell -> a 32x32 grid = 1,024 across the current
+// 300,000x300,000 map. Sized (see makeSpeedBonuses) so they read clearly
+// even at class 100's much wider camera zoom, not just class 0's.
+var SPEED_BONUS_CELL = 9375;
+var SPEED_BONUS_MIN = 0.01;
+var SPEED_BONUS_MAX = 0.05;
+// Point pickups: triangles scattered around the world, worth exactly 1
+// progression point each, PLAYER-ONLY (unlike the speed hexagons above,
+// which any entity can grab — points are a persistent meta-currency tied
+// to the player's own browser storage, so an AI grabbing one wouldn't mean
+// anything). 3,000 world units per cell -> a 100x100 grid = 10,000 across
+// the current 300,000x300,000 map. Same size range as the speed hexagons,
+// for the same reason: sized against class 100's own radius so they stay
+// clearly visible even at the widest camera zoom, not just class 0's.
+var TRIANGLE_CELL = 3000;
+// Unlock cost per level ESCALATES rather than a flat amount — see
+// cumulativePointsForLevel/maxClassForPoints below, near G_PROGRESS, for
+// the actual (L+1)*100-per-level formula and its cumulative closed form.
+// outside the current green (safe) zone dies, the zone that just expired
+// HARDENS into an impassable boundary (see clampPos/G.boundary), and a
+// brand new, SMALLER zone is rolled from inside it for the next cycle —
+// each cycle's area is ZONE_GREEN_FRACTION of the PREVIOUS cycle's area
+// (compounding), not of the whole map every time, so it actually closes
+// in over the match: 70% -> 49% -> 34.3% -> 24% -> 16.8% -> 11.8% of WORLD
+// across the six 30s phases in a 180s match (see randomZoneInRect/
+// InEllipse, below). Eased back up from 50% (50%->1.6%) specifically
+// because of the class-progression system: at this WORLD size (300k
+// square), a class 0 player has roughly a 12.5% chance of failing to
+// reach even the FIRST zone in time on pure optimal play, purely from
+// spawn-distance bad luck — a bigger phase-1 zone (70% vs 50% of WORLD)
+// directly shrinks that unearned-death risk for the class every player is
+// forced to start at. Still a real squeeze by the end (11.8%, not the
+// near-total 1.6% crunch 50% gave), just not as harsh at the entry point.
+// A hard final judgment backs this up regardless of shrink rate: see the
+// timeLeft<=0 branch in stepSimulation, which kills anyone still in the
+// red zone the instant the match clock runs out, not just at 30s cycle
+// boundaries.
+var ZONE_CYCLE = 30; // seconds between zone kill-checks / reshuffles
+var ZONE_GREEN_FRACTION = 0.70; // each cycle's safe-zone area, as a fraction of the PREVIOUS cycle's area (first cycle's is a fraction of WORLD's)
+
+function statsFor(k){
+  // class 0: speed 2, radius 1 (world units) — class 100: speed 1, radius 11.
+  // Narrowed from the earlier 1-5 range down to 1-2 — small classes are no
+  // longer twice-plus as fast across the WHOLE field, just up to 2x the
+  // slowest class, a much gentler mobility edge. Still plain LINEAR (see
+  // the historical note this replaced: six speed-shape variants were
+  // tested at the old 1-5 range and linear consistently outperformed the
+  // concave-down curves), just compressed to a smaller span.
+  return { speed: Math.round((2 - 0.01*k)*100)/100, radius: Math.round((1 + k/10)*10)/10 };
+}
+function massHSL(k){
+  // Saturation bumped and lightness pulled down a touch from the original
+  // (70/82/66 sat, 50/56/56 light) — colors tuned to pop against a dark HUD
+  // read as washed-out and pale against the arena's light background below,
+  // so they needed to run more saturated and a bit darker to stay vivid.
+  var stops = [ {h:178,s:80,l:46}, {h:42,s:92,l:52}, {h:350,s:80,l:52} ];
+  var t = k/NUM_CLASSES, a,b,lt;
+  if(t<=0.5){ a=stops[0]; b=stops[1]; lt=t/0.5; } else { a=stops[1]; b=stops[2]; lt=(t-0.5)/0.5; }
+  return { h: a.h+(b.h-a.h)*lt, s: a.s+(b.s-a.s)*lt, l: a.l+(b.l-a.l)*lt };
+}
+function hslStr(hsl, l, alpha){
+  var ll = (l===undefined)? hsl.l : l;
+  var aa = (alpha===undefined)? 1 : alpha;
+  return "hsla(" + hsl.h.toFixed(1) + "," + hsl.s.toFixed(0) + "%," + ll.toFixed(0) + "%," + aa + ")";
+}
+function traitFor(k){
+  if(k<=33) return "Outruns everything on the field. Outsized by everything on the field.";
+  if(k<=66) return "No edge either way — hunt what's smaller, dodge what's not.";
+  return "Nothing here can eat you. Almost nothing here, you can catch.";
+}
+
+/* ---------------- class powers (one unique active ability per class) ---------------- */
+// Every one of the 101 classes gets its own SPACE-bar power, not just a
+// bigger stat block. Hand-authoring 101 completely bespoke mechanics
+// wasn't realistic to build or keep fair, so this is a small set of
+// ARCHETYPES — real, separately-implemented mechanics (see
+// activatePower/updatePlayerPower below) — cycled across all 101 classes,
+// each individually PARAMETERIZED by its own class number so magnitude,
+// duration and cooldown all scale with k. Two classes 10 apart share a
+// mechanic but never share its exact numbers or its name (POWER_TIERS
+// below), so every class still reads and performs as its own thing.
+// Design intent: LOW classes get a weak version back on a SHORT cooldown
+// (spam it), HIGH classes get a strong version on a LONG cooldown (use it
+// well) — consistent with the rest of the game's small-is-nimble,
+// big-is-strong tradeoff, not a separate axis that could break it.
+// v2 — the original 10 (dash/magnet/shield/radar/surge/bulk/ghost/
+// slowfield/secondwind/vision) were real mechanics but small, incremental
+// ones (+20% speed, +1000-unit magnet). Replaced with bigger, more
+// visually dramatic versions of the same underlying ideas, leaning into
+// the game's own name: GRAVITY as a weapon, not just a stat tweak.
+var POWER_ARCHETYPES = [
+  { id:"gravitywell", name:"Gravity Well", kind:"gravitywell" },
+  { id:"supernova", name:"Supernova", kind:"supernova" },
+  { id:"titanshield", name:"Titan Shield", kind:"titanshield" },
+  { id:"singularity", name:"Singularity", kind:"singularity" },
+  { id:"overdrive", name:"Overdrive", kind:"overdrive" },
+  { id:"frenzy", name:"Feeding Frenzy", kind:"frenzy" },
+  { id:"phantomrush", name:"Phantom Rush", kind:"phantomrush" },
+  { id:"stasis", name:"Stasis Pulse", kind:"stasis" },
+  { id:"eclipse", name:"Eclipse", kind:"eclipse" },
+  { id:"meteordash", name:"Meteor Dash", kind:"meteordash" }
+];
+// 11 entries, not 10 — 101 classes over a 10-archetype cycle is exactly a
+// 10x10 grid (tier = quotient, archetype = remainder) PLUS one leftover
+// class (100). A 10-entry tier list would wrap that leftover class's
+// quotient (10) back to index 0 via modulo, landing it on the exact same
+// "tier+archetype" combo as class 0 — two classes sharing a display name
+// ("Minor Dash" both times), which defeats the entire point of this
+// system. The 11th tier exists ONLY for class 100, no modulo involved —
+// "Apex" also happens to match this game's existing "Apex Mass" language
+// for the sole-survivor win condition, a fitting name for the top class.
+var POWER_TIERS = ["Minor","Lesser","Basic","Steady","Sharp","Potent","Greater","Major","Superior","Ultimate","Apex"];
+function powerFor(k){
+  var arche = POWER_ARCHETYPES[k % POWER_ARCHETYPES.length];
+  var tier = POWER_TIERS[Math.floor(k / POWER_ARCHETYPES.length)];
+  var frac = k/NUM_CLASSES; // 0..1, how far up the ladder this class sits
+  var def = {
+    archetype: arche.id,
+    name: tier + " " + arche.name,
+    cooldown: Math.round(12 + frac*14) // 12s at class 0 -> 26s at class 100
+  };
+  switch(arche.kind){
+    case "gravitywell":
+      // Every smaller alive entity in range gets yanked sharply toward
+      // you — not a gentle pull, a snap most of the way there — hauling
+      // potential prey straight into eating range in one dramatic beat
+      // instead of a slow chase. Anything BIGGER in range gets a much
+      // smaller, shorter drag instead of a full yank — real gravity would
+      // affect it too, it just has enough mass to resist being hauled in
+      // outright. That drag is what keeps this useful to a SMALL class
+      // with nothing smaller nearby to pull: it still throws a genuine
+      // slow onto whatever's actually chasing them, not nothing.
+      def.radius = Math.round(900 + frac*1800);
+      def.pullFrac = 0.55; // fraction of the remaining distance each smaller entity gets yanked
+      def.bigSlowFactor = 0.5;
+      def.bigSlowDuration = Math.round((1 + frac*1)*10)/10;
+      def.desc = "Smaller entities within " + def.radius + " units get yanked violently toward you; bigger ones nearby get dragged and slowed instead.";
+      break;
+    case "supernova":
+      // Knockback, ANY size — a real "get away from me" panic button as
+      // much as an offensive tool, since it also flings away things
+      // bigger than you.
+      def.radius = Math.round(700 + frac*1300);
+      def.knockback = Math.round(500 + frac*900);
+      def.desc = "Blasts every entity within " + def.radius + " units away from you, any size.";
+      break;
+    case "titanshield":
+      // Bubble Shield's immunity, plus you visibly balloon up while it's
+      // active — still baseR-safe (see the Bulk Up fix), so the size-up
+      // is pure theater/offense upside, never a defensive backfire.
+      def.duration = Math.round((2.5 + frac*2.5)*10)/10;
+      def.radiusMult = Math.round((1.15 + frac*0.25)*100)/100;
+      def.desc = "Immune to being eaten for " + def.duration + "s, and +" + Math.round((def.radiusMult-1)*100) + "% radius while it holds.";
+      break;
+    case "singularity":
+      // Magnet Pulse, but a genuinely massive radius — a real "everything
+      // nearby is now mine" moment instead of a modest top-up.
+      def.radius = Math.round(1600 + frac*3200);
+      def.desc = "Instantly collects every point triangle within " + def.radius + " units.";
+      break;
+    case "overdrive":
+      // Second Wind's escape, immediately chained into a shield + speed
+      // burst — turns "I got caught" into a genuine turning point instead
+      // of just a reprieve.
+      def.shieldDuration = Math.round((1.5 + frac*1.5)*10)/10;
+      def.speedMult = Math.round((1.3 + frac*0.4)*100)/100;
+      def.speedDuration = Math.round((2 + frac*1.5)*10)/10;
+      def.desc = "Instantly breaks free of any eating attempt, then grants " + def.shieldDuration + "s immunity and +" + Math.round((def.speedMult-1)*100) + "% speed for " + def.speedDuration + "s.";
+      break;
+    case "frenzy":
+      // The showstopper: every alive entity within range SMALLER than you
+      // dies instantly, no overlap/dwell needed — a real "clear the room"
+      // ultimate. Kept to a modest radius and a long cooldown (the
+      // standard cooldown formula already trends long at high classes,
+      // where this hits hardest) so it's a genuine climax, not a farm tool.
+      // A killing blow upward (small class insta-kills something bigger)
+      // would break the game outright, so that's NOT the fallback for a
+      // small class with nothing smaller in range — instead, if the kill
+      // sweep finds zero victims, it grants a brief panic shield +
+      // knockback against anything bigger nearby, so the power still does
+      // SOMETHING for a class that rarely has smaller prey around.
+      def.radius = Math.round(280 + frac*520);
+      def.panicShieldDuration = 1.2;
+      def.panicKnockback = Math.round(400 + frac*400);
+      def.desc = "Instantly kills every smaller entity within " + def.radius + " units. If nothing qualifies, briefly shields you and knocks back anything bigger nearby instead.";
+      break;
+    case "phantomrush":
+      // Ghost Step and Adrenaline Surge fused into one shorter, sharper
+      // window — a genuine "unstoppable charge" beat rather than two
+      // separate mild buffs.
+      def.duration = Math.round((1.2 + frac*1.6)*10)/10;
+      def.speedMult = Math.round((1.35 + frac*0.45)*100)/100;
+      def.desc = "Pass through the zone boundary and move +" + Math.round((def.speedMult-1)*100) + "% faster for " + def.duration + "s.";
+      break;
+    case "stasis":
+      // Slow Field taken all the way to a near-total freeze instead of a
+      // partial slow — anything bigger nearby just stops.
+      def.radius = Math.round(650 + frac*1150);
+      def.duration = Math.round((1.5 + frac*1.5)*10)/10;
+      def.factor = 0.06;
+      def.desc = "Freezes bigger nearby entities within " + def.radius + " units for " + def.duration + "s.";
+      break;
+    case "eclipse":
+      // True vanish — AI can no longer target you as prey OR predator
+      // (see updateAI's target search) AND you're immune to being eaten,
+      // for a short window. Ghost Step's "ignore the wall" was a nice
+      // trick; disappearing from the game's attention entirely is a much
+      // bigger swing.
+      def.duration = Math.round((1.5 + frac*1.5)*10)/10;
+      def.desc = "Untargetable by AI and immune to being eaten for " + def.duration + "s.";
+      break;
+    case "meteordash":
+      // Dash, but a real impact — a much longer burst that ends in a
+      // shockwave: everything near the LANDING point gets slowed, same
+      // freeze-lite as Stasis but centered on where you land, not where
+      // you started.
+      def.distance = Math.round(420 + frac*520);
+      def.impactRadius = Math.round(350 + frac*550);
+      def.impactFactor = 0.35;
+      def.impactDuration = Math.round((1.5 + frac*1.5)*10)/10;
+      def.desc = "Instant burst " + def.distance + " units, slowing everything within " + def.impactRadius + " units of where you land.";
+      break;
+  }
+  return def;
+}
+
+/* ---------------- class progression (cross-match, persistent) ---------------- */
+// Only class 0 is available on a fresh start. Points now come ENTIRELY
+// from collecting triangle pickups scattered in the world (your class+1
+// points each, see makeTriangles/resolveTrianglePickups below) —
+// there's no rank-based award anymore. Still a META-progression across
+// matches (points persist via localStorage, they don't reset between
+// matches), but earning them is now about what you find and grab during a
+// match, not how you place at the end of it.
+//
+// Unlock cost ESCALATES per level rather than a flat amount: unlocking
+// class L (going from L-1 to L) costs L*100 points — 100 to reach class 1,
+// 200 more to reach class 2, ..., 10,000 more for class 100. cumulativePointsForLevel(L)
+// is the TOTAL points needed from zero to have unlocked class L (the running
+// sum of that arithmetic sequence, 100+200+...+L*100), which has the closed
+// form 50*L*(L+1) — used both to figure out how far unlocked G_PROGRESS.points
+// currently reaches (maxClassForPoints) and how many more points the NEXT
+// unlock needs from here.
+function cumulativePointsForLevel(L){
+  return 50*L*(L+1);
+}
+function maxClassForPoints(points){
+  var L = 0;
+  while(L < NUM_CLASSES && cumulativePointsForLevel(L+1) <= points) L++;
+  return L;
+}
+var PROGRESS_KEY = "gravwell_progress_v1";
+function loadProgress(){
+  try {
+    var raw = localStorage.getItem(PROGRESS_KEY);
+    if(!raw) return { points: 0 };
+    var parsed = JSON.parse(raw);
+    if(typeof parsed.points !== "number" || !isFinite(parsed.points) || parsed.points < 0) return { points: 0 };
+    return parsed;
+  } catch(e){
+    // localStorage can throw (private browsing, disabled storage, file://
+    // quirks in some browsers) — progress just won't persist that session,
+    // rather than crashing the game over it.
+    return { points: 0 };
+  }
+}
+function saveProgress(){
+  try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(G_PROGRESS)); } catch(e){ /* see loadProgress */ }
+}
+function unlockedMaxClass(){
+  return maxClassForPoints(G_PROGRESS.points);
+}
+var G_PROGRESS = loadProgress();
+
+/* ---------------- state ---------------- */
+var G = {
+  phase: "start", // start | countdown | playing | ended
+  entities: null,
+  landmarks: null,
+  speedBonuses: null, // { x, y, size, rot, bonus }[] — one-time pickups, see makeSpeedBonuses/resolveSpeedBonusPickups
+  triangles: null, // { x, y, size, rot }[] — any-entity pickups worth (grabber's class+1) points, see makeTriangles/resolveTrianglePickups
+  trianglesCollected: 0, // this match's count, for the end-screen summary
+  pointsAtMatchStart: 0, // set in initGame() — see showEndOverlay for why
+  speedFactor: 1, // set once in initGame(); reused whenever a pickup changes an entity's speedUnit mid-match
+  zone: null, // { cx, cy, rx, ry, phaseIndex } — current cycle's green/safe ellipse
+  boundary: null, // { cx, cy, rx, ry } — previous cycle's zone, hardened into the current walkable limit; null = full WORLD rect
+  player: null,
+  eliminatedOrder: [],
+  finalScores: null,
+  timeLeft: GAME_DURATION,
+  poofs: [],
+  pointPopups: [], // floating "+N" text (N = grabber's class+1), 4x normal size — shown over whoever just grabbed a triangle — see resolveTrianglePickups/updatePointPopups/drawPointPopups
+  // Active class power (SPACE bar) — see powerFor/activatePower/updatePlayerPower.
+  // Only the player ever has one of these running; AI never triggers powers.
+  // These few timers/multipliers are shared building blocks reused across
+  // several archetypes (e.g. powerShieldT backs Titan Shield, Overdrive,
+  // AND Eclipse) — only one power is ever active per player at a time, so
+  // sharing a field is safe, not a collision risk.
+  power: null, // powerFor(selectedClass), set fresh in initGame()
+  powerCooldownLeft: 0,
+  powerSpeedMult: 1, powerSpeedMultT: 0,   // Overdrive / Phantom Rush
+  powerRadiusMult: 1, powerRadiusMultT: 0, // Titan Shield
+  powerShieldT: 0,                         // Titan Shield / Overdrive / Eclipse
+  powerGhostT: 0,                          // Phantom Rush
+  powerUntargetableT: 0,                   // Eclipse — AI can't pick the player as a predator/prey target, see updateAI
+  powerBursts: [],                         // expanding-ring "boom" visuals — see spawnPowerBurst/drawPowerBursts
+  pointer: { x: WORLD.w/2, y: WORLD.h/2, active:false, lastMoveT: 0, suppressUntil: 0, isTouch: false },
+  keys: new Set(),
+  lastTs: null,
+  accumulator: 0,
+  simTime: 0,
+  playerEliminated: false,
+  pendingFastForward: false,
+  fastForwarding: false,
+  renderScale: 1,
+  lastRailTs: 0,
+  selected: null,
+  // At a ~11:1 size ratio, showing the whole map at once would still make
+  // class 0 a small speck next to class 100's screen-filling blob — there's
+  // no single zoom level that works well for both. The camera follows the player
+  // and its view size is derived once from the player's own radius (fixed
+  // for the match, since classes don't grow here), same idea as agar.io's
+  // mass-based zoom: small class, tight zoom on your immediate surroundings;
+  // big class, wide view over more of the field.
+  camera: { x: WORLD.w/2, y: WORLD.h/2, viewHalfWidth: 550 }
+};
+
+/* ---------------- dom ---------------- */
+var canvas = document.getElementById("arena");
+var ctx = canvas.getContext("2d");
+var minimap = document.getElementById("minimap");
+var mctx = minimap.getContext("2d");
+var arenaFrame = document.getElementById("arenaFrame");
+var feedEl = document.getElementById("feed");
+var railScroll = document.getElementById("railScroll");
+var hudTimer = document.getElementById("hudTimer");
+var hudPoints = document.getElementById("hudPoints");
+var hudPower = document.getElementById("hudPower");
+var hudPowerName = document.getElementById("hudPowerName");
+var hudPowerFill = document.getElementById("hudPowerFill");
+var chipClass = document.getElementById("chipClass");
+var chipDown = document.getElementById("chipDown");
+var chipZone = document.getElementById("chipZone");
+var spectatorBanner = document.getElementById("spectatorBanner");
+
+var startOverlay = document.getElementById("startOverlay");
+var countdownOverlay = document.getElementById("countdownOverlay");
+var countdownNum = document.getElementById("countdownNum");
+var endOverlay = document.getElementById("endOverlay");
+var pickerSlider = document.getElementById("pickerSlider");
+var pickerDot = document.getElementById("pickerDot");
+var pickerNum = document.getElementById("pickerNum");
+var pickerStats = document.getElementById("pickerStats");
+var pickerTrait = document.getElementById("pickerTrait");
+var pickerPower = document.getElementById("pickerPower");
+var pickerProgress = document.getElementById("pickerProgress");
+var pickerTicks = document.getElementById("pickerTicks");
+var pickerLocked = document.getElementById("pickerLocked");
+var startBtn = document.getElementById("startBtn");
+var againBtn = document.getElementById("againBtn");
+var selectedHint = document.getElementById("selectedHint");
+var resetProgressBtn = document.getElementById("resetProgressBtn");
+var howToPlayOverlay = document.getElementById("howToPlayOverlay");
+var howToPlayBtn = document.getElementById("howToPlayBtn");
+var howToPlayBackBtn = document.getElementById("howToPlayBackBtn");
+
+/* ---------------- start screen picker ---------------- */
+// A card per class stopped scaling once there were 101 of them — a slider
+// with a live preview covers the same range in constant space and reads
+// faster than scanning a wall of cards. At this game's ~11:1 radius ratio
+// the preview dot can afford to scale linearly with class — a true
+// proportional size, not the sqrt-compressed stand-in an earlier, more
+// extreme ~100:1 ratio needed just to keep the biggest dot on screen.
+function updatePicker(k){
+  G.selected = k;
+  var s = statsFor(k);
+  var hsl = massHSL(k);
+  var displayPx = 16 + (k/NUM_CLASSES)*160;
+  pickerDot.style.width = displayPx+"px";
+  pickerDot.style.height = displayPx+"px";
+  pickerDot.style.background = hslStr(hsl);
+  pickerNum.textContent = "CLASS " + k;
+  pickerStats.innerHTML = "SPD " + s.speed.toFixed(2) + " &middot; RAD " + s.radius;
+  pickerTrait.textContent = traitFor(k);
+  var pw = powerFor(k);
+  pickerPower.innerHTML = "<b>SPACE: " + pw.name + "</b> (" + pw.cooldown + "s cooldown) &mdash; " + pw.desc;
+  selectedHint.textContent = "Class " + k + " selected — speed " + s.speed.toFixed(2) + ", radius " + s.radius + ".";
+}
+// Rebuilds the picker around however many classes are currently unlocked —
+// called on load and again every time progress changes (after a match, or
+// a manual reset), rather than assuming the 0-100 range is always available.
+function applyProgressToPicker(){
+  var maxK = unlockedMaxClass();
+  // The current level's OWN cost (not a flat amount) is the % bar's
+  // denominator — level maxK->maxK+1 costs (maxK+1)*100, escalating, so a
+  // fixed 1000 here would make the bar's fill fraction wrong at every
+  // level except whichever one happens to cost exactly 1000.
+  var levelCost = (maxK+1)*100;
+  var toNextUnlock = maxK >= NUM_CLASSES ? 0 : cumulativePointsForLevel(maxK+1) - G_PROGRESS.points;
+  var pct = maxK >= NUM_CLASSES ? 100 : Math.floor((levelCost-toNextUnlock)/levelCost*100);
+
+  pickerProgress.innerHTML =
+    '<div class="picker-progress-top"><span>Unlocked: <b>Class 0&ndash;' + maxK + '</b></span>' +
+      '<span class="picker-progress-pct">' + pct + '% to ' + (maxK>=NUM_CLASSES ? 'max' : ('Class '+(maxK+1))) + '</span></div>' +
+    '<div class="picker-progress-bar"><div class="picker-progress-bar-fill" style="width:' + pct + '%"></div></div>' +
+    '<div class="picker-progress-sub">' + G_PROGRESS.points + ' pts total' +
+      (toNextUnlock>0 ? (' &middot; ' + toNextUnlock + ' to next unlock') : ' &middot; All classes unlocked') + '</div>';
+
+  if(maxK <= 0){
+    // Nothing to slide between yet — show the locked message instead of a
+    // single-value slider stuck at 0, and lock the selection to class 0.
+    pickerSlider.hidden = true;
+    pickerTicks.hidden = true;
+    pickerLocked.hidden = false;
+    updatePicker(0);
+    return;
+  }
+  pickerSlider.hidden = false;
+  pickerTicks.hidden = false;
+  pickerLocked.hidden = true;
+  pickerSlider.max = String(maxK);
+  var clamped = Math.min(Number(pickerSlider.value)||0, maxK);
+  pickerSlider.value = String(clamped);
+  pickerTicks.innerHTML = "<span>0</span><span>" + Math.round(maxK/2) + "</span><span>" + maxK + "</span>";
+  updatePicker(clamped);
+}
+pickerSlider.addEventListener("input", function(){ updatePicker(Number(pickerSlider.value)); });
+applyProgressToPicker();
+
+startBtn.addEventListener("click", function(){
+  if(G.selected===null) return;
+  startOverlay.hidden = true;
+  initGame(G.selected);
+});
+againBtn.addEventListener("click", function(){
+  endOverlay.hidden = true;
+  startOverlay.hidden = false;
+  applyProgressToPicker(); // reflect any points/unlocks the match just earned
+});
+resetProgressBtn.addEventListener("click", function(){
+  if(!window.confirm("Reset all unlock progress back to Class 0 only?")) return;
+  G_PROGRESS = { points: 0 };
+  saveProgress();
+  applyProgressToPicker();
+});
+howToPlayBtn.addEventListener("click", function(){
+  startOverlay.hidden = true;
+  howToPlayOverlay.hidden = false;
+});
+howToPlayBackBtn.addEventListener("click", function(){
+  howToPlayOverlay.hidden = true;
+  startOverlay.hidden = false;
+});
+
+/* ---------------- entities ---------------- */
+function makeEntities(){
+  var list = [];
+  // Placed LARGEST first, smallest last. At 11 classes with a ~2:1 size
+  // range the placement order never mattered; at 101 classes with a ~11:1
+  // range it still matters — the giant classes near 100 have the least
+  // flexibility in where they can fit, and by the time a naive smallest-
+  // first order got around to placing them, up to 100 other circles
+  // (many themselves large) were already scattered across the map, making
+  // random rejection sampling far more likely to fail. Placing the least
+  // flexible entities into open space first, then tucking progressively
+  // smaller (more flexible) ones into whatever's left, is a much more
+  // reliable packing order — validated against thousands of headless spawns.
+  for(var k=NUM_CLASSES;k>=0;k--){
+    var s = statsFor(k);
+    var r = s.radius*RADIUS_SCALE;
+    var pos = null;
+    for(var attempt=0; attempt<600; attempt++){
+      var x = r+12 + Math.random()*(WORLD.w-2*(r+12));
+      var y = r+12 + Math.random()*(WORLD.h-2*(r+12));
+      var ok = true;
+      for(var i=0;i<list.length;i++){
+        var o = list[i];
+        var dx=x-o.x, dy=y-o.y;
+        var minD = r+o.r+MIN_GAP;
+        if(dx*dx+dy*dy < minD*minD){ ok=false; break; }
+      }
+      if(ok){ pos = {x:x,y:y}; break; }
+    }
+    if(!pos) pos = { x: r+12+Math.random()*(WORLD.w-2*(r+12)), y: r+12+Math.random()*(WORLD.h-2*(r+12)) };
+    list.push({
+      num:k, speedUnit:s.speed, radiusUnit:s.radius, r:r, baseR:r, spd:s.speed*SPEED_SCALE,
+      x:pos.x, y:pos.y, vx:0, vy:0, alive:true, isPlayer:false, wobble: Math.random()*Math.PI*2,
+      state:"idle", stateT:0, hsl: massHSL(k),
+      burstT: 0, burstAngle: 0, dwellT: 0,
+      heldDx: 0, heldDy: 0, holdT: Infinity, // holdT starts "expired" so the first direction choice isn't artificially delayed
+      stuckCheckT: null, stuckCheckX: pos.x, stuckCheckY: pos.y,
+      headX: 0, headY: -1, // last-known facing direction, used by the player's Dash power — AI never dash so this just sits unused for them
+      slowFactor: 1, slowT: 0 // Slow Field power target state — set on whoever's caught in the pulse, decayed in updateAI regardless of who cast it
+    });
+  }
+  return list;
+}
+
+// Before any zone has hardened, entities are confined to the WORLD
+// rectangle same as always. Once G.boundary is set (the previous cycle's
+// green zone, hardened — see stepSimulation), the actual walkable space is
+// that ELLIPSE, not the rectangle: this projects an out-of-bounds center
+// back to the nearest point on the boundary (shrunk by the entity's own
+// radius, so the entity's full circle — not just its center — stays
+// inside), same job clamping to WORLD.w/WORLD.h did before, just for a
+// curved edge instead of a straight one.
+function clampPos(e){
+  // Ghost Step: the player passes straight through the hardened zone
+  // boundary while it's active — still confined to the outer WORLD rect
+  // (so it's "ignore the inner wall," not "leave the map"), and still at
+  // real risk of a zone-kill judgment if the window runs out somewhere
+  // unsafe — that risk is the whole point of the power, not a bug to work
+  // around.
+  if(e.isPlayer && G.powerGhostT > 0){
+    e.x = Math.min(WORLD.w-e.r, Math.max(e.r, e.x));
+    e.y = Math.min(WORLD.h-e.r, Math.max(e.r, e.y));
+    return;
+  }
+  if(!G.boundary){
+    e.x = Math.min(WORLD.w-e.r, Math.max(e.r, e.x));
+    e.y = Math.min(WORLD.h-e.r, Math.max(e.r, e.y));
+    return;
+  }
+  var rx = Math.max(1, G.boundary.rx-e.r), ry = Math.max(1, G.boundary.ry-e.r);
+  var dx = (e.x-G.boundary.cx)/rx, dy = (e.y-G.boundary.cy)/ry;
+  var d = Math.hypot(dx, dy);
+  if(d > 1){
+    e.x = G.boundary.cx + (dx/d)*rx;
+    e.y = G.boundary.cy + (dy/d)*ry;
+  }
+}
+
+/* ---------------- landmarks (decorative, no gameplay effect) ---------------- */
+function pad2(n){ return n<10 ? "0"+n : ""+n; }
+var LANDMARK_KINDS = ["diamond","ring","cross"];
+function makeLandmarks(){
+  var list = [];
+  var cols = Math.ceil(WORLD.w/LANDMARK_CELL), rows = Math.ceil(WORLD.h/LANDMARK_CELL);
+  var margin = 60; // keep the marker (and its label below it) off the world edge
+  for(var cy=0; cy<rows; cy++){
+    for(var cx=0; cx<cols; cx++){
+      var cellX0 = cx*LANDMARK_CELL, cellY0 = cy*LANDMARK_CELL;
+      var x = Math.min(WORLD.w-margin, Math.max(margin, cellX0 + margin + Math.random()*Math.max(1, LANDMARK_CELL-2*margin)));
+      var y = Math.min(WORLD.h-margin, Math.max(margin, cellY0 + margin + Math.random()*Math.max(1, LANDMARK_CELL-2*margin)));
+      list.push({
+        x: x, y: y,
+        size: 22 + Math.random()*26,
+        kind: LANDMARK_KINDS[(Math.random()*LANDMARK_KINDS.length)|0],
+        rot: Math.random()*Math.PI*2,
+        tag: "S" + pad2(cx) + "-" + pad2(cy) // sector tag, purely flavor — matches the grid cell it spawned in
+      });
+    }
+  }
+  return list;
+}
+
+/* ---------------- speed-bonus pickups (functional, one-time) ---------------- */
+function makeSpeedBonuses(){
+  var list = [];
+  var cols = Math.ceil(WORLD.w/SPEED_BONUS_CELL), rows = Math.ceil(WORLD.h/SPEED_BONUS_CELL);
+  // Sized against class 100's OWN entity radius (583px), not class 0's —
+  // camera zoom scales with player radius (setCameraZoom), so class 100's
+  // view is ~4.2x wider than class 0's (viewHalfWidth ~6589 vs ~1581 at
+  // this world size). A hex sized to look right for class 0 shrinks to a
+  // speck at class 100's zoom; 150-230 keeps it comfortably visible even
+  // at the widest camera, while still reading as a pickup, not a rival
+  // entity (smaller than every class from ~40 upward, whose radius is
+  // already 1+40/10=5 world units = 265px).
+  var margin = 260; // must clear the hex's own max size (230) plus label space
+  for(var cy=0; cy<rows; cy++){
+    for(var cx=0; cx<cols; cx++){
+      var cellX0 = cx*SPEED_BONUS_CELL, cellY0 = cy*SPEED_BONUS_CELL;
+      var x = Math.min(WORLD.w-margin, Math.max(margin, cellX0 + margin + Math.random()*Math.max(1, SPEED_BONUS_CELL-2*margin)));
+      var y = Math.min(WORLD.h-margin, Math.max(margin, cellY0 + margin + Math.random()*Math.max(1, SPEED_BONUS_CELL-2*margin)));
+      list.push({
+        x: x, y: y,
+        size: 150 + Math.random()*80,
+        rot: Math.random()*Math.PI*2,
+        bonus: SPEED_BONUS_MIN + Math.random()*(SPEED_BONUS_MAX-SPEED_BONUS_MIN)
+      });
+    }
+  }
+  return list;
+}
+// The first alive entity (player or AI, whichever gets there first — this
+// applies uniformly, it's not a player-only perk) to overlap a hex grabs
+// it permanently: its raw speedUnit goes up by the hex's own bonus amount,
+// re-scaled through the SAME G.speedFactor initGame() computed once at
+// match start (not a fresh factor — that factor is what keeps the whole
+// field's speeds anchored to the player's own baseline; recomputing it
+// mid-match would silently break that anchor for everyone). The hex is
+// then removed for good, so pickups get scarcer as a match goes on.
+function resolveSpeedBonusPickups(){
+  if(!G.speedBonuses || !G.speedBonuses.length) return;
+  for(var i=G.speedBonuses.length-1; i>=0; i--){
+    var hex = G.speedBonuses[i];
+    for(var j=0;j<G.entities.length;j++){
+      var e = G.entities[j];
+      if(!e.alive) continue;
+      var d = Math.hypot(e.x-hex.x, e.y-hex.y);
+      if(d <= e.r+hex.size){
+        e.speedUnit += hex.bonus;
+        e.relSpeed = e.speedUnit * G.speedFactor;
+        e.spd = e.relSpeed * SPEED_SCALE;
+        // Same floating-popup mechanism as a triangle grab (see
+        // awardTrianglePickup) — every entity gets one, not just the
+        // player, so AI hexagon grabs are visibly readable too. kind:
+        // "speed" tells drawPointPopups to use the hexagon's own gold
+        // color and a decimal +X.XX format instead of the violet "+N"
+        // points look.
+        G.pointPopups.push({ x:e.x, y:e.y, r0:e.r, t:0, dur:0.7, amount:hex.bonus.toFixed(2), kind:"speed" });
+        G.speedBonuses.splice(i, 1);
+        break; // this hex is gone — stop checking other entities against it
+      }
+    }
+  }
+}
+
+// Also builds G.triangleGrid, a cx","cy -> triangle lookup, alongside the
+// flat list makeLandmarks/makeSpeedBonuses use — resolveTrianglePickups
+// below now checks EVERY entity (AI included), and a naive check against
+// all 10,000 triangles for all ~101 entities is up to ~1M distance checks
+// a frame. Since the spawn grid places exactly one triangle per cell,
+// each entity only ever needs to check its own cell's 3x3 neighborhood
+// (<=9 candidates) instead of the whole list — same correctness, orders
+// of magnitude cheaper.
+function makeTriangles(){
+  var list = [];
+  G.triangleGrid = {};
+  var cols = Math.ceil(WORLD.w/TRIANGLE_CELL), rows = Math.ceil(WORLD.h/TRIANGLE_CELL);
+  var margin = 260; // same reasoning as speed bonuses — must clear the shape's own max size
+  for(var cy=0; cy<rows; cy++){
+    for(var cx=0; cx<cols; cx++){
+      var cellX0 = cx*TRIANGLE_CELL, cellY0 = cy*TRIANGLE_CELL;
+      var x = Math.min(WORLD.w-margin, Math.max(margin, cellX0 + margin + Math.random()*Math.max(1, TRIANGLE_CELL-2*margin)));
+      var y = Math.min(WORLD.h-margin, Math.max(margin, cellY0 + margin + Math.random()*Math.max(1, TRIANGLE_CELL-2*margin)));
+      var tri = {
+        x: x, y: y,
+        size: 150 + Math.random()*80,
+        rot: Math.random()*Math.PI*2,
+        cx: cx, cy: cy,
+        collected: false
+      };
+      list.push(tri);
+      G.triangleGrid[cx+","+cy] = tri;
+    }
+  }
+  return list;
+}
+// Now checks EVERY alive entity, same as resolveSpeedBonusPickups — any
+// entity (player or AI) can take a triangle off the map, but only the
+// PLAYER'S OWN pickups add progression points (that's a persistent
+// meta-currency tied to this browser; an AI grabbing one has nothing to
+// bank it into). An AI still competes for and consumes the pickup either
+// way — it just doesn't personally benefit from it, which is the correct
+// behavior: it creates real scarcity/urgency to beat AI to a triangle,
+// without pretending AI has account progress it doesn't have.
+// Shared by the normal touch-it-to-grab-it pickup loop below AND the
+// Magnet Pulse power (which grabs a whole radius at once, not one
+// triangle a normal walk-over would reach) — identical payout/popup/
+// persistence rules either way, just a different reason the entity
+// ended up adjacent to tri.
+function awardTrianglePickup(e, tri){
+  tri.collected = true;
+  // Payout scales with the GRABBER's own class, not a flat 1 — bigger
+  // classes are rarer/riskier to be playing and need more per grab to
+  // make a dent in that level's own (escalating) unlock cost — see
+  // cumulativePointsForLevel. Simple linear class+1: class 0 grabs are
+  // worth 1, climbing straight up to 101 at class 100.
+  var gain = e.num+1;
+  G.pointsGrabbed[e.num] = (G.pointsGrabbed[e.num]||0) + gain;
+  // Floating "+N" over whoever just grabbed it — every entity, not just
+  // the player, so AI pickups are visibly readable too.
+  G.pointPopups.push({ x:e.x, y:e.y, r0:e.r, t:0, dur:0.7, amount:gain });
+  if(e.isPlayer && gain>0){
+    G_PROGRESS.points += gain;
+    G.trianglesCollected += gain;
+    saveProgress();
+  }
+}
+function resolveTrianglePickups(){
+  if(!G.triangles || !G.triangles.length || !G.triangleGrid) return;
+  for(var j=0;j<G.entities.length;j++){
+    var e = G.entities[j];
+    if(!e.alive) continue;
+    var ecx = Math.floor(e.x/TRIANGLE_CELL), ecy = Math.floor(e.y/TRIANGLE_CELL);
+    for(var dx=-1; dx<=1; dx++){
+      for(var dy=-1; dy<=1; dy++){
+        var tri = G.triangleGrid[(ecx+dx)+","+(ecy+dy)];
+        if(!tri || tri.collected) continue;
+        var d = Math.hypot(e.x-tri.x, e.y-tri.y);
+        if(d <= e.r+tri.size) awardTrianglePickup(e, tri);
+      }
+    }
+  }
+}
+
+/* ---------------- class powers: activation + per-frame upkeep ---------------- */
+// spawnPowerBurst/updatePowerBursts/drawPowerBursts — a shared expanding-
+// ring visual so every radius-based power gets an actual dramatic "boom"
+// on screen instead of just quietly changing numbers. color is an
+// "r,g,b" string (no alpha), composited fresh each frame as it fades.
+function spawnPowerBurst(x, y, r1, color, dur){
+  G.powerBursts.push({ x:x, y:y, r1:r1, dur:dur||0.55, t:0, color:color });
+}
+function updatePowerBursts(dt){
+  for(var i=G.powerBursts.length-1;i>=0;i--){
+    G.powerBursts[i].t += dt;
+    if(G.powerBursts[i].t >= G.powerBursts[i].dur) G.powerBursts.splice(i,1);
+  }
+}
+function drawPowerBursts(viewX0, viewY0, viewX1, viewY1){
+  G.powerBursts.forEach(function(b){
+    if(b.x+b.r1<viewX0 || b.x-b.r1>viewX1 || b.y+b.r1<viewY0 || b.y-b.r1>viewY1) return;
+    var t = b.t/b.dur;
+    var r = b.r1*t;
+    var alpha = 1-t;
+    ctx.beginPath();
+    ctx.arc(b.x, b.y, r, 0, Math.PI*2);
+    ctx.lineWidth = (8*(1-t*0.6))/G.renderScale;
+    ctx.strokeStyle = "rgba("+b.color+","+(alpha*0.9).toFixed(3)+")";
+    ctx.stroke();
+  });
+}
+
+// activatePower() runs once, the instant SPACE is pressed (see the
+// keydown handler further down) — it both APPLIES instant-effect
+// archetypes (gravitywell/supernova/singularity/frenzy/secondwind-style
+// beats all resolve completely right here) and ARMS duration-based ones
+// (titanshield/overdrive/phantomrush/stasis/eclipse just set a
+// G.power*T timer; updatePlayerPower below counts it down every step and
+// reverts whatever it changed once it hits 0).
+function activatePower(){
+  if(!G.player || !G.player.alive || G.playerEliminated) return;
+  if(!G.power || G.powerCooldownLeft > 0) return;
+  var e = G.player, def = G.power;
+  G.powerCooldownLeft = def.cooldown;
+  switch(def.archetype){
+    case "gravitywell":
+      spawnPowerBurst(e.x, e.y, def.radius, "99,102,241", 0.5);
+      G.entities.forEach(function(o){
+        if(o===e || !o.alive) return;
+        var dx=e.x-o.x, dy=e.y-o.y, d=Math.hypot(dx,dy);
+        if(d>def.radius || d<1) return;
+        if(o.r<e.r){
+          o.x += dx*def.pullFrac; o.y += dy*def.pullFrac;
+          clampPos(o);
+        } else {
+          // Too massive to haul in bodily, but not immune to the field —
+          // this is what keeps Gravity Well useful to a class with no
+          // smaller prey nearby: whatever's actually chasing them still
+          // gets slowed.
+          o.slowFactor = def.bigSlowFactor;
+          o.slowT = def.bigSlowDuration;
+        }
+      });
+      break;
+    case "supernova":
+      spawnPowerBurst(e.x, e.y, def.radius, "255,167,38", 0.5);
+      G.entities.forEach(function(o){
+        if(o===e || !o.alive) return;
+        var dx=o.x-e.x, dy=o.y-e.y, d=Math.hypot(dx,dy) || 1;
+        if(d>def.radius) return;
+        o.x += (dx/d)*def.knockback; o.y += (dy/d)*def.knockback;
+        clampPos(o);
+      });
+      break;
+    case "titanshield":
+      G.powerShieldT = def.duration;
+      G.powerRadiusMult = def.radiusMult;
+      G.powerRadiusMultT = def.duration;
+      break;
+    case "singularity": {
+      spawnPowerBurst(e.x, e.y, def.radius, "124,58,237", 0.6);
+      if(!G.triangleGrid) break;
+      var reach = Math.ceil(def.radius/TRIANGLE_CELL);
+      var ecx = Math.floor(e.x/TRIANGLE_CELL), ecy = Math.floor(e.y/TRIANGLE_CELL);
+      for(var dx=-reach; dx<=reach; dx++){
+        for(var dy=-reach; dy<=reach; dy++){
+          var tri = G.triangleGrid[(ecx+dx)+","+(ecy+dy)];
+          if(!tri || tri.collected) continue;
+          if(Math.hypot(e.x-tri.x, e.y-tri.y) <= def.radius) awardTrianglePickup(e, tri);
+        }
+      }
+      break;
+    }
+    case "overdrive":
+      e.dwellT = 0;
+      G.powerShieldT = def.shieldDuration;
+      G.powerSpeedMult = def.speedMult;
+      G.powerSpeedMultT = def.speedDuration;
+      break;
+    case "frenzy": {
+      spawnPowerBurst(e.x, e.y, def.radius, "220,38,38", 0.45);
+      var victims = G.entities.filter(function(o){
+        return o!==e && o.alive && o.r<e.r && Math.hypot(e.x-o.x, e.y-o.y)<=def.radius;
+      });
+      if(victims.length){
+        victims.forEach(function(o){ killEntity(o, e); });
+      } else {
+        // Nothing smaller in range — an insta-kill upward would break the
+        // game, so this is the consolation instead: a brief shield plus a
+        // knockback on anything bigger nearby. Keeps the power from being
+        // a wasted cooldown press for a class with no prey around.
+        G.powerShieldT = def.panicShieldDuration;
+        G.entities.forEach(function(o){
+          if(o===e || !o.alive || o.r<=e.r) return;
+          var dx=o.x-e.x, dy=o.y-e.y, d=Math.hypot(dx,dy) || 1;
+          if(d>def.radius) return;
+          o.x += (dx/d)*def.panicKnockback; o.y += (dy/d)*def.panicKnockback;
+          clampPos(o);
+        });
+      }
+      break;
+    }
+    case "phantomrush":
+      G.powerGhostT = def.duration;
+      G.powerSpeedMult = def.speedMult;
+      G.powerSpeedMultT = def.duration;
+      break;
+    case "stasis":
+      spawnPowerBurst(e.x, e.y, def.radius, "56,189,248", 0.5);
+      G.entities.forEach(function(o){
+        if(o===e || !o.alive || o.r<=e.r) return;
+        if(Math.hypot(e.x-o.x, e.y-o.y) <= def.radius){
+          o.slowFactor = def.factor;
+          o.slowT = def.duration;
+        }
+      });
+      break;
+    case "eclipse":
+      G.powerShieldT = def.duration;
+      G.powerUntargetableT = def.duration;
+      break;
+    case "meteordash": {
+      var hx = e.headX||0, hy = e.headY||-1;
+      var len = Math.hypot(hx,hy) || 1;
+      e.x += (hx/len)*def.distance;
+      e.y += (hy/len)*def.distance;
+      clampPos(e);
+      spawnPowerBurst(e.x, e.y, def.impactRadius, "251,146,60", 0.55);
+      G.entities.forEach(function(o){
+        if(o===e || !o.alive) return;
+        if(Math.hypot(e.x-o.x, e.y-o.y) <= def.impactRadius){
+          o.slowFactor = def.impactFactor;
+          o.slowT = def.impactDuration;
+        }
+      });
+      break;
+    }
+  }
+  pushFeed("CLASS " + e.num + " USED " + def.name.toUpperCase());
+}
+// Counts down every armed duration and reverts its side effect the
+// instant it expires — called once a step from stepSimulation, same
+// cadence as everything else that needs to age out over real game time.
+function updatePlayerPower(dt){
+  if(G.powerCooldownLeft > 0) G.powerCooldownLeft = Math.max(0, G.powerCooldownLeft-dt);
+  if(G.powerSpeedMultT > 0){
+    G.powerSpeedMultT -= dt;
+    if(G.powerSpeedMultT <= 0){ G.powerSpeedMultT = 0; G.powerSpeedMult = 1; }
+  }
+  if(G.powerRadiusMultT > 0){
+    G.powerRadiusMultT -= dt;
+    if(G.powerRadiusMultT <= 0){ G.powerRadiusMultT = 0; G.powerRadiusMult = 1; }
+  }
+  if(G.powerShieldT > 0) G.powerShieldT = Math.max(0, G.powerShieldT-dt);
+  if(G.powerGhostT > 0) G.powerGhostT = Math.max(0, G.powerGhostT-dt);
+  if(G.powerUntargetableT > 0) G.powerUntargetableT = Math.max(0, G.powerUntargetableT-dt);
+  updatePowerBursts(dt);
+}
+
+/* ---------------- zone (PUBG-style shrinking field) ---------------- */
+// The green (safe) zone is an ELLIPSE matching WORLD's own aspect ratio,
+// not a circle — WORLD is ~1.6:1, not square, and a true circle sized to
+// cover a given fraction of its area wouldn't reliably fit without hanging
+// off the top and bottom edges. Solving area = pi*rx*ry with rx/ry fixed
+// to WORLD's aspect ratio gives an ellipse that always fits the same way
+// a circle would on a square map. Every ellipse this game ever generates
+// (this phase's zone, every phase before it, and G.boundary) shares that
+// same aspect ratio, which is what makes the "fit a smaller ellipse inside
+// a bigger one" math below exact rather than approximate.
+//
+// Two spawn functions, not one, because phase 0 and every phase after it
+// are genuinely different problems: phase 0's zone has to fit inside the
+// WORLD rectangle (corners included), while every later phase's zone has
+// to fit inside the previous phase's zone — which has since HARDENED into
+// an impassable boundary (see stepSimulation and clampPos) — and a
+// rectangle's fitting math doesn't apply to fitting inside an ellipse.
+function randomZoneInRect(area){
+  var aspect = WORLD.w/WORLD.h;
+  var rx = Math.sqrt(area*aspect/Math.PI);
+  var ry = rx/aspect;
+  var marginX = Math.max(0, WORLD.w/2 - rx), marginY = Math.max(0, WORLD.h/2 - ry);
+  return {
+    cx: WORLD.w/2 + (Math.random()*2-1)*marginX,
+    cy: WORLD.h/2 + (Math.random()*2-1)*marginY,
+    rx: rx, ry: ry
+  };
+}
+// Fitting a smaller same-aspect-ratio ellipse inside a bigger one reduces
+// to fitting a smaller CIRCLE inside a bigger circle: normalize coordinates
+// by the container's own (rx,ry) and the container becomes a unit circle,
+// the new zone becomes a circle of radius k = newRx/container.rx (which
+// equals newRy/container.ry, since both share WORLD's aspect ratio) — that
+// fits fully inside the unit circle exactly when its center sits within
+// distance (1-k) of the origin. Scaling that offset back by (rx,ry) lands
+// it correctly in world space, still matching WORLD's aspect ratio.
+function randomZoneInEllipse(container, area){
+  var aspect = WORLD.w/WORLD.h;
+  var rx = Math.sqrt(area*aspect/Math.PI);
+  var ry = rx/aspect;
+  var k = rx/container.rx;
+  var maxOffset = Math.max(0, 1-k);
+  var angle = Math.random()*Math.PI*2;
+  var dist = Math.random()*maxOffset;
+  return {
+    cx: container.cx + Math.cos(angle)*dist*container.rx,
+    cy: container.cy + Math.sin(angle)*dist*container.ry,
+    rx: rx, ry: ry
+  };
+}
+function pointInZone(x, y, zone){
+  var dx = (x-zone.cx)/zone.rx, dy = (y-zone.cy)/zone.ry;
+  return dx*dx + dy*dy <= 1;
+}
+
+/* ---------------- AI / player movement ---------------- */
+// Threat/opportunity are judged on proximity, not mere existence — a class 5
+// with a class 8 clear across the map and a class 3 right next to it should
+// hunt, not panic. Hysteresis (enter/exit thresholds differ) stops bots from
+// flickering between fleeing and hunting when a predator loiters at the edge
+// of range. Both AI and prey/predator targets are led by their velocity so
+// chases and escapes aim where the target is *going*, not where it was.
+var FLEE_ENTER_MULT = 4.5;
+var FLEE_EXIT_MULT = 7.5;
+var LEAD_TIME = 0.35;
+var STATE_COOLDOWN = 0.6; // minimum seconds between non-urgent state changes, so bots read as decisive rather than twitchy
+
+// Randomness here is scoped ONLY to idle wandering (no predator, no prey in
+// range) — every design that touched an actively fleeing or hunting entity,
+// however small, brief, or carefully constrained, was tried and empirically
+// broke the game: this simulation's balance is razor-thin (some predator/
+// prey speed gaps are ~10%), eating triggers instantly on a single frame's
+// overlap with zero forgiveness, and — critically — "not gaining ground on
+// faster prey" is a HUNTER'S NORMAL state here, not a rare pathology. A
+// stuck-detector loose enough to catch a genuine wall-pinned standoff also
+// fires constantly on completely ordinary losing chases, handing hunters
+// repeated free re-aims that, tested across 1000+ simulated matches,
+// collapsed every match into total wipeouts with class 10 winning ~100% of
+// the time — true of a continuous ambient nudge as small as 3% of the
+// primary direction's weight, a rare 0.6s burst fired only after 4s of
+// confirmed non-progress, and even a burst constrained to a cone guaranteed
+// to still point away from the predator. None of it was safe once a
+// predator or prey was involved. Idle-state randomness carries no such risk
+// — nobody's survival depends on an idle entity's direction — and was
+// confirmed balance-neutral (kills/win-rates matched the no-wander baseline
+// within noise across 1000 runs).
+var STUCK_CHECK_INTERVAL = 4.0; // seconds of confirmed non-progress before it counts as a real stall
+var STUCK_DISPLACEMENT_FACTOR = 0.9; // must net-move at least this many radii to not count as stuck
+var BURST_DURATION = 0.6; // seconds of fully-overriding random escape once triggered
+
+// AI used to steer with perfect, continuously-updating precision — an exact
+// angle recomputed fresh every single frame, something no human keyboard
+// input can do. The player is stuck picking from 8 compass directions
+// (whichever combination of WASD/arrows is held) and can't change their
+// mind faster than their own reaction time. Quantizing the AI's aim to
+// that same 8-way "held key" model, with a matching reaction-time delay
+// before it's allowed to switch which "keys" it's holding, makes it move
+// like something with a nervous system instead of a targeting computer —
+// without touching *how* it decides to flee or hunt, only how quickly and
+// precisely it can act on that decision.
+var KEY_SWITCH_DELAY = 0.15;
+var WALL_BIAS_WEIGHT = 2.5; // tuned against 1000+ simulated matches to land pacing back near the pre-existing baseline (~4.9 eliminations/match)
+var DIRS8 = [[1,0],[0.7071,0.7071],[0,1],[-0.7071,0.7071],[-1,0],[-0.7071,-0.7071],[0,-1],[0.7071,-0.7071]];
+// Naive nearest-of-8 quantization turned out to be the whole problem: most
+// kills in this game happen via wall-cornering, and a fleeing entity that's
+// snapped to one of only 8 rigid directions can't make the fine curving
+// correction a continuous system uses to thread around a corner — tested
+// in isolation, this alone pushed average eliminations from ~5/10 to
+// ~8.6/10 per match. In a wall-free arena the SAME quantization actually
+// made evasion better (0% caught vs. 69% baseline — no wasted continuous
+// jitter). So the fix isn't the discrete-direction model itself, it's
+// making the choice of *which* of the 8 directions wall-aware: score every
+// candidate by how well it matches the ideal direction, and also by how
+// well it matches the existing wall-repulsion vector (wx,wy — the same
+// signal used elsewhere for wall avoidance), so pinned-to-a-corner
+// directions lose out to ones that are still close to the ideal steering
+// but actually go somewhere.
+function quantizeDir8(dx, dy, wx, wy){
+  var best = DIRS8[0], bestScore = -Infinity;
+  for(var i=0;i<8;i++){
+    var c = DIRS8[i];
+    var score = c[0]*dx + c[1]*dy + WALL_BIAS_WEIGHT*(c[0]*wx + c[1]*wy);
+    if(score > bestScore){ bestScore = score; best = c; }
+  }
+  return best;
+}
+
+// Nearest uncollected triangle within a 5x5-cell neighborhood of e's own
+// grid cell (see TRIANGLE_CELL/G.triangleGrid in makeTriangles) — same
+// spatial-grid trick resolveTrianglePickups uses instead of scanning all
+// ~10,000 triangles, just a wider net (25 cells instead of 9) since this
+// is a SEARCH for the nearest one to walk toward, not a "did I already
+// touch it" check. At one triangle per TRIANGLE_CELL, a 5x5 neighborhood
+// only comes back empty very late in a match once most nearby ones are
+// already gone — the caller (updateAI) falls back to idle wandering when
+// that happens, not an error.
+function findNearestTriangle(e){
+  if(!G.triangleGrid) return null;
+  var ecx = Math.floor(e.x/TRIANGLE_CELL), ecy = Math.floor(e.y/TRIANGLE_CELL);
+  var best = null, bestD = Infinity;
+  for(var dx=-2; dx<=2; dx++){
+    for(var dy=-2; dy<=2; dy++){
+      var tri = G.triangleGrid[(ecx+dx)+","+(ecy+dy)];
+      if(!tri || tri.collected) continue;
+      var d = Math.hypot(e.x-tri.x, e.y-tri.y);
+      if(d<bestD){ bestD=d; best=tri; }
+    }
+  }
+  return best;
+}
+
+function updateAI(e, dt, t){
+  var predator=null, predDist=Infinity, prey=null, preyDist=Infinity;
+  for(var i=0;i<G.entities.length;i++){
+    var o = G.entities[i];
+    if(o===e || !o.alive) continue;
+    // Eclipse — while active, the player simply doesn't exist for AI
+    // targeting purposes: never picked as a threat to flee, never picked
+    // as a target to hunt. Doesn't affect resolveEating's own geometry
+    // (that's what the separate shield/immunity timer is for) — this is
+    // purely "AI stops paying attention to you," a behavioral vanish, not
+    // a physical one.
+    if(o.isPlayer && G.powerUntargetableT > 0) continue;
+    var dx=o.x-e.x, dy=o.y-e.y, d=Math.hypot(dx,dy);
+    if(o.r>e.r && d<predDist){ predDist=d; predator=o; }
+    if(o.r<e.r && d<preyDist){ preyDist=d; prey=o; }
+  }
+
+  // Being outside the green zone is a real, if less immediate, threat
+  // (there's up to ZONE_CYCLE seconds of runway, not one frame's overlap)
+  // — it slots in as a THIRD driving state alongside fleeing/hunting,
+  // below fleeing a predator (dying to something adjacent right now still
+  // outranks a kill-check that's seconds away) but above hunting/idling.
+  var inRedZone = G.zone && !pointInZone(e.x, e.y, G.zone);
+  // Points now matter to AI too, not just the player — when there's
+  // nothing more urgent to do (no predator, no prey, not fleeing the
+  // zone), go get a triangle instead of idly wandering. Computed once and
+  // reused below for both the state decision and the steering direction,
+  // rather than searching twice — findNearestTriangle does a small
+  // expanding grid search (see its own comment), cheap but not free at
+  // ~100 entities calling it every step.
+  var collectTri = (!prey) ? findNearestTriangle(e) : null;
+
+  e.stateT += dt;
+  var fleeEnter = e.r*FLEE_ENTER_MULT, fleeExit = e.r*FLEE_EXIT_MULT;
+  var desired = e.state;
+  if(e.state !== "fleeing"){
+    if(predator && predDist < fleeEnter) desired = "fleeing";
+    else if(inRedZone) desired = "zoneflee";
+    else desired = prey ? "hunting" : (collectTri ? "collecting" : "idle");
+  } else if(!predator || predDist > fleeExit){
+    desired = inRedZone ? "zoneflee" : (prey ? "hunting" : (collectTri ? "collecting" : "idle"));
+  }
+  // a fresh threat always overrides the cooldown — only the "calm down and
+  // switch back to hunting/idle" direction gets debounced
+  var urgentFlee = desired==="fleeing" && e.state!=="fleeing";
+  if(desired !== e.state && (e.stateT >= STATE_COOLDOWN || urgentFlee)){
+    e.state = desired; e.stateT = 0;
+  }
+
+  var dx, dy;
+  if(e.state==="fleeing" && predator){
+    var px = predator.x + predator.vx*LEAD_TIME, py = predator.y + predator.vy*LEAD_TIME;
+    dx = e.x-px; dy = e.y-py;
+  } else if(e.state==="zoneflee" && G.zone){
+    dx = G.zone.cx-e.x; dy = G.zone.cy-e.y;
+  } else if(e.state==="hunting" && prey){
+    var tx = prey.x + prey.vx*LEAD_TIME, ty = prey.y + prey.vy*LEAD_TIME;
+    dx = tx-e.x; dy = ty-e.y;
+  } else if(e.state==="collecting" && collectTri){
+    dx = collectTri.x-e.x; dy = collectTri.y-e.y;
+  } else if(e.state==="collecting"){
+    // Entered this state with a target, but it got grabbed by someone
+    // else (or expired out of range) before this frame — collectTri came
+    // back null this pass. Same wobble fallback idle uses rather than a
+    // stale direction toward a triangle that's no longer there; the state
+    // machine will re-evaluate to hunting/idle/a new triangle next frame.
+    dx = Math.cos(t*0.4+e.wobble); dy = Math.sin(t*0.5+e.wobble);
+  } else {
+    dx = Math.cos(t*0.4+e.wobble); dy = Math.sin(t*0.5+e.wobble);
+  }
+  var len = Math.hypot(dx,dy) || 1; dx/=len; dy/=len;
+
+  var jitter = Math.sin(t*2.2+e.wobble)*0.22;
+  var ca=Math.cos(jitter), sa=Math.sin(jitter);
+  var jdx = dx*ca - dy*sa, jdy = dx*sa + dy*ca;
+
+  // Same "push away from the wall" signal as before, generalized: before
+  // any zone has hardened this is still WORLD's own rectangular edge, but
+  // once G.boundary is a hardened ellipse (usually much smaller than
+  // WORLD), the rectangle's corners are no longer reachable at all — bias
+  // needs to point away from the CURRENT curved edge instead, or entities
+  // would get no wall-repulsion signal until clampPos was already pinning
+  // them against it every frame.
+  var wx=0, wy=0;
+  if(G.boundary){
+    var bdx = (e.x-G.boundary.cx)/G.boundary.rx, bdy = (e.y-G.boundary.cy)/G.boundary.ry;
+    var bd = Math.hypot(bdx, bdy);
+    if(bd > 0.75){ wx -= bdx/(bd||1); wy -= bdy/(bd||1); }
+  } else {
+    var margin = e.r*3;
+    if(e.x<margin) wx+=1; if(e.x>WORLD.w-margin) wx-=1;
+    if(e.y<margin) wy+=1; if(e.y>WORLD.h-margin) wy-=1;
+  }
+
+  // quantize the ideal direction to one of 8 "held keys" (wall-aware — see
+  // the note above) and only let the AI switch which keys it's holding
+  // after KEY_SWITCH_DELAY has passed — same reaction-time modeling
+  var q = quantizeDir8(jdx, jdy, wx, wy);
+  if((q[0]!==e.heldDx || q[1]!==e.heldDy) && e.holdT >= KEY_SWITCH_DELAY){
+    e.heldDx = q[0]; e.heldDy = q[1]; e.holdT = 0;
+  } else {
+    e.holdT += dt;
+  }
+  var hlen = Math.hypot(e.heldDx, e.heldDy) || 1;
+  var hdx = e.heldDx/hlen, hdy = e.heldDy/hlen;
+
+  // stuck-detection: sample net displacement every STUCK_CHECK_INTERVAL and
+  // compare against this entity's own size, so a slow-crawling big circle
+  // isn't unfairly flagged just for being slow. Gated to idle (and now
+  // collecting) only — see the note above the constants for why fleeing/
+  // hunting must never be touched here; that reasoning was specifically
+  // about survival-critical states where a free re-aim breaks the tuned
+  // balance. Collecting carries the same "nobody's survival depends on
+  // it" property idle does — it's just "walk to a triangle instead of
+  // wandering" — so it's exposed to the same risk idle already covers: a
+  // triangle can end up just outside a since-hardened zone boundary,
+  // permanently unreachable, and without this an AI would walk in place
+  // toward it for the rest of the match instead of giving up and moving on.
+  if(e.stuckCheckT===null) e.stuckCheckT = t;
+  if(t - e.stuckCheckT >= STUCK_CHECK_INTERVAL){
+    var netMoved = Math.hypot(e.x-e.stuckCheckX, e.y-e.stuckCheckY);
+    if(netMoved < e.r*STUCK_DISPLACEMENT_FACTOR && (e.state==="idle" || e.state==="collecting")){
+      e.burstT = BURST_DURATION;
+      e.burstAngle = Math.random()*Math.PI*2;
+    }
+    e.stuckCheckX = e.x; e.stuckCheckY = e.y; e.stuckCheckT = t;
+  }
+
+  var fx, fy;
+  if(e.burstT > 0){
+    e.burstT -= dt;
+    fx = Math.cos(e.burstAngle); fy = Math.sin(e.burstAngle);
+  } else {
+    fx = hdx + wx*0.6; fy = hdy + wy*0.6;
+  }
+  len = Math.hypot(fx,fy) || 1; fx/=len; fy/=len;
+  var prevX=e.x, prevY=e.y;
+  // Slow Field (a player power, see activatePower) can land on any AI —
+  // decays on its own clock regardless of who cast it, same as burstT.
+  if(e.slowT > 0) e.slowT -= dt;
+  var slowMult = e.slowT > 0 ? e.slowFactor : 1;
+  e.x += fx*e.spd*slowMult*dt;
+  e.y += fy*e.spd*slowMult*dt;
+  clampPos(e);
+  // dt is exactly 0 on the first "playing" frame (the clock is primed off
+  // that same frame's timestamp right as the countdown ends) — without this
+  // guard that's a 0/0 division, every entity's velocity goes NaN for one
+  // frame, and a frame later anyone chasing/fleeing them inherits a NaN
+  // position, which crashes the canvas draw call and freezes the game.
+  e.vx = dt>0 ? (e.x-prevX)/dt : 0;
+  e.vy = dt>0 ? (e.y-prevY)/dt : 0;
+}
+
+function updatePlayer(e, dt){
+  var dx=0, dy=0, active=false;
+  if(G.keys.size){
+    if(G.keys.has("w")||G.keys.has("arrowup")){ dy-=1; active=true; }
+    if(G.keys.has("s")||G.keys.has("arrowdown")){ dy+=1; active=true; }
+    if(G.keys.has("a")||G.keys.has("arrowleft")){ dx-=1; active=true; }
+    if(G.keys.has("d")||G.keys.has("arrowright")){ dx+=1; active=true; }
+  }
+  // Adrenaline Surge (a temporary speed multiplier) applies here, on top
+  // of the player's own base spd — same idea as slowMult in updateAI.
+  var powerSpd = e.spd * G.powerSpeedMult;
+  var prevX=e.x, prevY=e.y;
+  if(active){
+    var len = Math.hypot(dx,dy) || 1; dx/=len; dy/=len;
+    e.x += dx*powerSpd*dt; e.y += dy*powerSpd*dt;
+    e.headX = dx; e.headY = dy; // last real input direction — Dash fires along this
+  } else if(G.pointer.active && (G.pointer.isTouch || (performance.now()-G.pointer.lastMoveT) < POINTER_STALE_MS)){
+    // Touch pointers skip the staleness check entirely (see the isTouch
+    // comment in pointerFromEvent) — a tap-to-walk-here target stays
+    // valid until you arrive or touch again, not until an arbitrary
+    // timer set for MOUSE hover behavior runs out mid-walk.
+    // THE actual fix for "character gravitates to a fixed point and
+    // settles there, then goes right back on the next keyup" — G.pointer
+    // never used to expire. Once your mouse touched the canvas even
+    // once, G.pointer.active stayed true for the rest of the match, and
+    // any moment no WASD key was held, the player fell back to walking
+    // toward wherever the mouse LAST was — however old that position is.
+    // Moving the mouse toward the tab bar/dock to switch away necessarily
+    // passes near the canvas, locking in a stale target right before you
+    // leave; every WASD release afterward pulled you back to that same
+    // dead spot. None of the earlier keyboard/timing fixes touched this
+    // at all — it was never about keys or frame timing. A position this
+    // old just doesn't count as "steering" anymore.
+    dx = G.pointer.x-e.x; dy = G.pointer.y-e.y;
+    var dist = Math.hypot(dx,dy);
+    if(dist>2){
+      dx/=dist; dy/=dist;
+      var step = Math.min(powerSpd*dt, dist);
+      e.x += dx*step; e.y += dy*step;
+      e.headX = dx; e.headY = dy;
+    }
+  }
+  // Bulk Up: mutate the player's own r directly (baseR keeps the real
+  // value to revert to) — every other system already just reads e.r, so
+  // this is the one place that needs to know the multiplier exists.
+  e.r = e.baseR * G.powerRadiusMult;
+  clampPos(e);
+  e.vx = dt>0 ? (e.x-prevX)/dt : 0;
+  e.vy = dt>0 ? (e.y-prevY)/dt : 0;
+}
+
+/* ---------------- eating ---------------- */
+// Overlap threshold is a PERCENTAGE OF THE PREY'S OWN AREA. History: 0% →
+// any graze qualified (class 100 won ~89%), 10% → still ~83%, 25% → ~33%,
+// 100% (full engulfment) → bell curve around classes 20-30, class 100 at
+// 0%. Combined with a bigger world (200k) + steeper zone shrink (0.50) +
+// speed 1-4, 10%/0.2s produced the best spread yet (bathtub shape). Going
+// back to instant-kill (0%/0s) at a further-enlarged 300k world collapsed
+// straight back to a 90-100 lockout (~75% of wins) regardless of speed
+// shape — six different speed curves tried, none fixed it. Now testing a
+// LIGHT touch of forgiveness — 5% overlap, 0.05s dwell — much closer to
+// instant-kill than to round 6's 10%/0.2s, to see how little grace period
+// is actually needed to break the lockout at this world size, rather than
+// jumping straight back to the full 10%/0.2s.
+var EAT_OVERLAP_FRACTION = 0.05;
+// ...paired with a short but non-zero dwell — 0.05s, a quarter of round
+// 6's 0.2s. Still very little room for a prey to break contact, but not
+// literally zero like the instant-kill version above.
+var EAT_DWELL_TIME = 0.05;
+
+// Standard circle-circle intersection (lens) area via two circular segments.
+// Guards the acos() inputs against floating-point overshoot past [-1,1],
+// which would otherwise produce NaN here 55 times a frame — exactly the
+// class of bug that froze the game once already.
+function circleOverlapArea(r1, d, r2){
+  if(d >= r1+r2) return 0;
+  var rmin = Math.min(r1,r2);
+  if(d <= Math.abs(r1-r2)) return Math.PI*rmin*rmin;
+  var r1sq=r1*r1, r2sq=r2*r2;
+  var a1 = Math.min(1, Math.max(-1, (d*d+r1sq-r2sq)/(2*d*r1)));
+  var a2 = Math.min(1, Math.max(-1, (d*d+r2sq-r1sq)/(2*d*r2)));
+  var theta1 = 2*Math.acos(a1);
+  var theta2 = 2*Math.acos(a2);
+  return 0.5*r1sq*(theta1-Math.sin(theta1)) + 0.5*r2sq*(theta2-Math.sin(theta2));
+}
+
+function resolveEating(dt){
+  var alive = G.entities.filter(function(e){return e.alive;}).sort(function(a,b){return b.r-a.r;});
+  // pass 1: figure out who qualifies for capture RIGHT NOW (geometry only,
+  // nobody actually dies here) — eaters are visited biggest-first, so the
+  // first qualifying eater found for a given prey is already the largest
+  var qualifiedBy = {};
+  for(var i=0;i<alive.length;i++){
+    var eater = alive[i];
+    for(var j=0;j<alive.length;j++){
+      var prey = alive[j];
+      if(prey===eater || qualifiedBy[prey.num]) continue;
+      if(prey.isPlayer && G.powerShieldT > 0) continue; // Bubble Shield — can't even start qualifying while it's up
+      // Two DIFFERENT radii used deliberately here, not one — this is the
+      // Bulk Up fix (see the "Radius bulk gives you any advantage?"
+      // investigation): a live-boosted prey.r made growing while fleeing
+      // BACKFIRE (a bigger prey circle overlaps more of a fixed-size
+      // eater's circle at the same distance, which outgrows the required-
+      // area threshold faster than the threshold itself grows), while
+      // still keeping the one genuine defensive upside — outgrowing a
+      // near-equal predator to become outright ineligible as prey — which
+      // is a hard >= check, not an overlap-area one, so growing can only
+      // ever help it trigger, never hurt.
+      if(prey.r >= eater.r) continue; // outright immune the instant your LIVE (possibly bulked) r reaches theirs
+      var preyDefR = prey.baseR; // ...but the overlap/area math below always uses the TRUE unmodified radius, so bulking never makes the geometry easier to satisfy against you
+      var d = Math.hypot(eater.x-prey.x, eater.y-prey.y);
+      if(d >= eater.r+preyDefR) continue; // no overlap at all — skip the geometry
+      var overlap = circleOverlapArea(eater.r, d, preyDefR);
+      var requiredArea = EAT_OVERLAP_FRACTION * Math.PI * preyDefR * preyDefR;
+      if(overlap >= requiredArea) qualifiedBy[prey.num] = eater;
+    }
+  }
+  // pass 2: advance or reset each prey's dwell timer, and only now resolve
+  // an actual kill once the overlap has held continuously long enough
+  alive.forEach(function(prey){
+    if(!prey.alive) return; // could have just been eaten earlier in this pass
+    var eater = qualifiedBy[prey.num];
+    if(eater && eater.alive){
+      prey.dwellT += dt;
+      if(prey.dwellT >= EAT_DWELL_TIME) killEntity(prey, eater);
+    } else {
+      prey.dwellT = 0;
+    }
+  });
+}
+
+function killEntity(prey, eater){
+  prey.alive = false;
+  G.eliminatedOrder.push(prey.num);
+  spawnPoof(prey);
+  // Half of whatever the prey had grabbed THIS MATCH transfers to the
+  // eater on a kill — a real stake to being caught, and a real reward for
+  // landing one, beyond just removing a competitor. Deliberately touches
+  // ONLY G.pointsGrabbed (the match-scoped tally the rail/results table
+  // rank by), never G_PROGRESS.points (the persistent, cross-match unlock
+  // currency): that's already been saved to localStorage the instant it
+  // was earned (see awardTrianglePickup), and clawing it back on a death
+  // — or minting fresh persistent currency for the eater out of nothing —
+  // would be a much bigger, riskier change than "getting eaten costs you
+  // your current standing" actually asked for.
+  var preyPts = G.pointsGrabbed[prey.num]||0;
+  var transfer = Math.floor(preyPts/2);
+  if(transfer>0){
+    G.pointsGrabbed[prey.num] = preyPts - transfer;
+    G.pointsGrabbed[eater.num] = (G.pointsGrabbed[eater.num]||0) + transfer;
+    G.pointPopups.push({ x:eater.x, y:eater.y, r0:eater.r, t:0, dur:0.9, amount:transfer });
+    pushFeed("CLASS " + eater.num + " ATE CLASS " + prey.num + " — TOOK " + transfer + " PTS");
+  } else {
+    pushFeed("CLASS " + eater.num + " ATE CLASS " + prey.num);
+  }
+  if(prey.isPlayer){
+    G.playerEliminated = true;
+    // Don't fast-forward from here directly — this runs nested inside
+    // resolveEating()'s own loop over this frame's entities, and jumping
+    // straight to a full re-simulation of the rest of the match would
+    // yank the board out from under that loop's still-pending iterations
+    // (they'd keep reading stale positions the fast-forward has already
+    // moved past). Just flag it; tick() picks this up once the current
+    // step has fully finished and control is back at the top level.
+    G.pendingFastForward = true;
+    spectatorBanner.textContent = "ELIMINATED BY CLASS " + eater.num + " — SIMULATING REST OF MATCH…";
+    spectatorBanner.classList.add("show");
+  }
+}
+
+// Same bookkeeping as killEntity() above, minus an eater — this is the
+// zone's kill-check, not a catch. Kept as its own function rather than
+// reusing killEntity(prey, someZoneStandIn) since the feed/banner copy is
+// meaningfully different ("caught in the red zone" vs "ate") and there's
+// no real eater entity to point a rank/color at.
+function killEntityByZone(prey){
+  prey.alive = false;
+  G.eliminatedOrder.push(prey.num);
+  spawnPoof(prey);
+  pushFeed("CLASS " + prey.num + " CAUGHT IN THE RED ZONE");
+  if(prey.isPlayer){
+    G.playerEliminated = true;
+    G.pendingFastForward = true;
+    spectatorBanner.textContent = "ELIMINATED BY THE RED ZONE — SIMULATING REST OF MATCH…";
+    spectatorBanner.classList.add("show");
+  }
+}
+
+// Runs once per ZONE_CYCLE, right as the CURRENT zone (still G.zone at the
+// moment this is called — the new one hasn't been rolled yet) expires:
+// anyone not inside it dies, all at once, no dwell/warning grace period —
+// unlike eating, this is exactly the instant kill-check the brief called
+// for. A plain filter+forEach is safe here (unlike resolveEating's more
+// careful two-pass approach) because zone kills don't interact with each
+// other the way overlapping eat-attempts do — every entity's fate depends
+// only on its own position, not on what anyone else outside the zone is
+// doing.
+function resolveZoneKills(zone){
+  G.entities.forEach(function(e){
+    if(e.alive && !pointInZone(e.x, e.y, zone)) killEntityByZone(e);
+  });
+}
+
+/* ---------------- poof particles ---------------- */
+function spawnPoof(e){
+  G.poofs.push({ x:e.x, y:e.y, r0:e.r, hsl:e.hsl, t:0, dur:0.45 });
+}
+function updatePoofs(dt){
+  for(var i=G.poofs.length-1;i>=0;i--){
+    G.poofs[i].t += dt;
+    if(G.poofs[i].t >= G.poofs[i].dur) G.poofs.splice(i,1);
+  }
+}
+function updatePointPopups(dt){
+  for(var i=G.pointPopups.length-1;i>=0;i--){
+    G.pointPopups[i].t += dt;
+    if(G.pointPopups[i].t >= G.pointPopups[i].dur) G.pointPopups.splice(i,1);
+  }
+}
+
+/* ---------------- feed ---------------- */
+function pushFeed(text){
+  var el = document.createElement("div");
+  el.className = "feed-item";
+  el.textContent = text;
+  feedEl.appendChild(el);
+  requestAnimationFrame(function(){ el.classList.add("show"); });
+  setTimeout(function(){
+    el.classList.remove("show"); el.classList.add("hide");
+    setTimeout(function(){ el.remove(); }, 300);
+  }, 3200);
+}
+
+/* ---------------- canvas sizing ---------------- */
+// Canvas now fills whatever space it has rather than being locked to the
+// WORLD's own aspect ratio — with a camera in play, what's on screen is a
+// VIEWPORT into the world, not the whole map, so the viewport should match
+// the canvas's shape, not the map's.
+function fitCanvas(){
+  var rect = arenaFrame.getBoundingClientRect();
+  var pad = 10;
+  var cssW = Math.max(50, rect.width - pad*2);
+  var cssH = Math.max(50, rect.height - pad*2);
+  canvas.style.width = cssW+"px";
+  canvas.style.height = cssH+"px";
+  var dpr = Math.min(window.devicePixelRatio||1, 2);
+  canvas.width = Math.round(cssW*dpr);
+  canvas.height = Math.round(cssH*dpr);
+  // world-space view width is fixed for the whole match (set once from the
+  // player's radius in initGame — see setCameraZoom); a resize only changes
+  // how many device pixels that same world-space width maps onto.
+  G.renderScale = canvas.width / (G.camera.viewHalfWidth*2);
+}
+window.addEventListener("resize", fitCanvas);
+
+// Minimap's CSS size is fixed (190x119, set in the stylesheet) rather than
+// derived from the arena like the main canvas — it doesn't need to fill
+// available space, it needs to stay a small, constant, glanceable corner
+// element. Only the backing-store resolution needs recomputing on resize,
+// same DPR-crispness reasoning as fitCanvas above.
+function fitMinimap(){
+  var dpr = Math.min(window.devicePixelRatio||1, 2);
+  var cssW = minimap.clientWidth || 190, cssH = minimap.clientHeight || 119;
+  minimap.width = Math.round(cssW*dpr);
+  minimap.height = Math.round(cssH*dpr);
+}
+window.addEventListener("resize", fitMinimap);
+
+// Called once per match from initGame(), using the chosen class's radius —
+// classes don't grow here, so unlike real agar.io this only needs to be
+// set once, not re-derived every frame. Small class: tight zoom on your
+// immediate surroundings. Big class: wide view over more of the field.
+// Capped so the very largest classes don't zoom out so far that everything
+// else on the field shrinks to invisible flecks. The base 480/4.2/4000
+// terms are the original tuned values; everything is scaled by 2.25
+// (1.5 x 1.5, on request) on top of that so the visible viewport is
+// 2.25x its previous linear span at every class size.
+var VIEW_SCALE = 2.25;
+function setCameraZoom(r){
+  G.camera.viewHalfWidth = Math.min(4000*VIEW_SCALE, (480 + r*4.2)*VIEW_SCALE);
+}
+
+/* ---------------- input ---------------- */
+// How old a mouse position is allowed to be before pointer-follow stops
+// trusting it — see the comment in updatePlayer for the actual bug this
+// closes. 1.5s is generous for normal play (nobody moves the mouse THAT
+// slowly while actively steering) but short enough that a position left
+// over from moving the cursor toward the tab bar to alt-tab away goes
+// stale almost immediately once you're back, instead of haunting the
+// rest of the match.
+var POINTER_STALE_MS = 1500;
+// Some browsers fire a synthetic pointer "re-entry" event the instant a
+// window/tab regains focus, if the cursor happens to be resting over the
+// canvas — indistinguishable from a real, intentional mouse move, and it
+// arrives with a perfectly fresh timestamp, so it sailed straight past
+// both the staleness check AND the blur-time G.pointer.active=false
+// (confirmed live: gravity-pull was still happening even from a fully
+// static, no-key-held state right after alt-tab, which only pointer-
+// follow could cause). G.pointer.suppressUntil is set on every focus-
+// regain (see visibilitychange/focus below) and checked here — anything
+// that arrives before it just doesn't count as input at all, synthetic
+// or not. 400ms is short enough that a genuine mouse move right after
+// tabbing back still registers almost immediately, but long enough to
+// cover whatever gap exists between focus firing and any synthetic
+// pointer event that piggybacks on it.
+var POINTER_FOCUS_SUPPRESS_MS = 400;
+function pointerFromEvent(ev){
+  if(performance.now() < G.pointer.suppressUntil){
+    return;
+  }
+  var rect = canvas.getBoundingClientRect();
+  var viewW = G.camera.viewHalfWidth*2;
+  var viewH = viewW * (rect.height/rect.width);
+  var fracX = (ev.clientX-rect.left)/rect.width;
+  var fracY = (ev.clientY-rect.top)/rect.height;
+  G.pointer.x = G.camera.x + (fracX-0.5)*viewW;
+  G.pointer.y = G.camera.y + (fracY-0.5)*viewH;
+  G.pointer.active = true;
+  G.pointer.lastMoveT = performance.now(); // see updatePlayer's staleness check — THE fix for the "gravity toward a fixed point" bug
+  // A mouse can rest and keep "hovering" without generating events, which
+  // is exactly the stale-position bug the check above exists for. A
+  // finger has no such concept — the instant it lifts, NO further
+  // pointermove events fire at all (there's nothing left touching the
+  // glass to report), so the same 1.5s staleness rule would just make a
+  // tap-to-walk-here target time out mid-walk on every single touch
+  // input. updatePlayer skips the staleness requirement entirely when
+  // this is true, for exactly that reason.
+  G.pointer.isTouch = ev.pointerType==="touch";
+}
+canvas.addEventListener("pointermove", pointerFromEvent);
+canvas.addEventListener("pointerdown", pointerFromEvent);
+
+var MOVE_KEYS = ["w","a","s","d","arrowup","arrowdown","arrowleft","arrowright"];
+window.addEventListener("keydown", function(ev){
+  var k = ev.key.toLowerCase();
+  if(MOVE_KEYS.indexOf(k)!==-1){ G.keys.add(k); if(G.phase==="playing") ev.preventDefault(); }
+  if(k===" "){
+    // SPACE triggers this class's power. preventDefault regardless of
+    // phase — space scrolling the page mid-match would be its own bug,
+    // same reasoning as the move-key preventDefault above.
+    ev.preventDefault();
+    if(G.phase==="playing") activatePower();
+  }
+});
+window.addEventListener("keyup", function(ev){ G.keys.delete(ev.key.toLowerCase()); });
+// SPACE has no equivalent on a touch device — the power HUD chip doubles
+// as a tap target so touch play isn't missing a whole mechanic. "click"
+// (not pointerdown/touchstart) deliberately: browsers already synthesize
+// a click from a tap, so this covers mouse AND touch with one listener
+// instead of needing a separate touch-specific handler.
+hudPower.addEventListener("click", function(){
+  if(G.phase==="playing") activatePower();
+});
+
+// Switching tabs/apps and coming back used to make the player suddenly
+// lurch toward a fixed point — the timing side of that (see tick's
+// frameTime handling: any gap over 0.25s is DISCARDED, not credited, and
+// lastTs/accumulator get reset the moment focus returns) is real and
+// stays fixed below. But the OTHER half of that original fix — clearing
+// G.keys on blur/hidden — went through two wrong versions before landing
+// here, worth recording so it doesn't flip-flop a third time:
+//   v1 (clear on blur/hidden): stops a stuck key from driving the
+//   character while alt-tabbed, BUT browsers don't refire keydown for a
+//   key that was already held down before losing focus — only a fresh
+//   press-release-press does. A player who alt-tabbed away still holding
+//   a key would come back to that key just not working anymore.
+//   v2 (never clear): fixes v1's dead-key problem, BUT most players
+//   naturally let go of the keyboard as part of switching away — and
+//   releasing a key while unfocused means ITS keyup never reaches this
+//   page either. Without a clear, that key stays "held" in G.keys
+//   forever, so the character keeps walking in that direction on its own
+//   once focus returns, with the player not even touching the keyboard —
+//   worse than v1's dead key, since it's unrequested movement that can
+//   get the player killed by a predator before they notice why.
+// Clearing wins: "must tap the key again after alt-tabbing" (v1's cost)
+// is a minor, self-correcting annoyance a player fixes the instant they
+// try to move again — "the character walks off by itself" (v2's cost) is
+// a real, actively bad surprise, and the more common case besides (most
+// people release keys, not hold them, while switching away).
+document.addEventListener("visibilitychange", function(){
+  if(document.hidden){
+    G.keys.clear();
+    G.pointer.active = false; // see the blur handler below for why
+  } else {
+    G.lastTs = null;
+    G.accumulator = 0; // belt-and-suspenders alongside the frameTime discard/cap above — guarantees no leftover backlog survives a background spell regardless of how many throttled ticks happened while hidden
+    G.pointer.suppressUntil = performance.now() + POINTER_FOCUS_SUPPRESS_MS;
+  }
+});
+// visibilitychange only fires when the TAB itself is hidden/shown
+// (switched away from, or the window minimized). Alt-tabbing to a
+// different APPLICATION while this browser tab stays the visible/active
+// one (common on multi-monitor setups, or just clicking into another
+// app) leaves document.hidden false the whole time, so the block above
+// never runs at all — window blur/focus is the matching pair for THAT
+// case, clearing keys and resetting the timing exactly the same way.
+// G.pointer.active is cleared here too, on top of the staleness check
+// updatePlayer already does — some browsers fire a synthetic pointer
+// re-entry event right as focus returns (the cursor "entering" the page
+// again from the browser's perspective), which would otherwise read as
+// perfectly fresh input at the exact moment a real accumulator backlog
+// is draining, compounding into a real displacement in one burst before
+// staleness alone would have caught it. Forcing a genuine NEW move/click
+// before pointer-follow re-arms closes that gap.
+window.addEventListener("blur", function(){ G.keys.clear(); G.pointer.active = false; });
+window.addEventListener("focus", function(){
+  G.lastTs = null;
+  G.accumulator = 0;
+  G.pointer.suppressUntil = performance.now() + POINTER_FOCUS_SUPPRESS_MS;
+});
+
+// The whole game is steered by continuously dragging the cursor across the
+// page, which is exactly the motion a trackpad mistakes for a pinch — left
+// unblocked, that zooms the entire browser page out mid-match. Chrome/Edge/
+// Firefox report trackpad pinch as a wheel event with ctrlKey set; Safari
+// fires dedicated gesture events. Block both so the page never rescales.
+window.addEventListener("wheel", function(ev){
+  if(ev.ctrlKey) ev.preventDefault();
+}, { passive: false });
+["gesturestart","gesturechange","gestureend"].forEach(function(name){
+  document.addEventListener(name, function(ev){ ev.preventDefault(); });
+});
+
+/* ---------------- game lifecycle ---------------- */
+function initGame(selectedNum){
+  G.entities = makeEntities();
+  G.landmarks = makeLandmarks();
+  G.speedBonuses = makeSpeedBonuses();
+  G.triangles = makeTriangles();
+  G.trianglesCollected = 0;
+  G.pointsGrabbed = {}; // num -> triangles grabbed THIS MATCH, tracked for every entity (AI included) so the results table can rank everyone by it, not just the player
+  G.pointsAtMatchStart = G_PROGRESS.points; // snapshot — lets showEndOverlay tell whether a class unlocked DURING this match
+  G.boundary = null; // no zone has hardened yet — full WORLD rectangle is walkable
+  G.zone = randomZoneInRect(ZONE_GREEN_FRACTION*WORLD.w*WORLD.h);
+  G.zone.phaseIndex = 0; // active for the first ZONE_CYCLE seconds (t=0..30)
+  for(var i=0;i<G.entities.length;i++){
+    if(G.entities[i].num===selectedNum){ G.entities[i].isPlayer = true; G.player = G.entities[i]; }
+  }
+  // Normalize every entity's speed against whichever class was just picked.
+  // makeEntities() built everyone's spd off the same absolute SPEED_SCALE,
+  // which meant YOUR OWN on-screen px/sec swung with class choice purely
+  // from which class you chose. What actually matters for play — who's
+  // faster than whom, and by how much — was already independent of that
+  // absolute number (it's a ratio of speedUnits). So re-anchor the whole
+  // field to the player: divide every speedUnit by the player's own before
+  // scaling to px/sec. The player's speedUnit cancels itself out, so their
+  // own speed is always exactly SPEED_SCALE px/sec no matter which class
+  // they picked, and every other entity's speed comes out scaled up or
+  // down by that same factor — a class with 1.5x the player's raw speed is
+  // still 1.5x the player's speed after this, just measured against a
+  // fixed "you" instead of a fixed absolute.
+  var speedFactor = 1 / G.player.speedUnit;
+  G.speedFactor = speedFactor; // stashed for resolveSpeedBonusPickups() to reuse mid-match
+  for(var j=0;j<G.entities.length;j++){
+    var ent = G.entities[j];
+    ent.relSpeed = ent.speedUnit * speedFactor; // for display — player always reads 1.00
+    ent.spd = ent.relSpeed * SPEED_SCALE;
+  }
+  G.eliminatedOrder = [];
+  G.finalScores = null;
+  G.timeLeft = GAME_DURATION;
+  G.poofs = [];
+  G.pointPopups = [];
+  // Fresh power for whichever class was just picked, and every runtime
+  // timer/multiplier reset to its idle state — a leftover Bulk Up
+  // multiplier or shield window surviving into a NEW match (a stale G
+  // object from the previous one) would silently buff/protect the player
+  // for no in-match reason.
+  G.power = powerFor(selectedNum);
+  G.powerCooldownLeft = 0;
+  G.powerSpeedMult = 1; G.powerSpeedMultT = 0;
+  G.powerRadiusMult = 1; G.powerRadiusMultT = 0;
+  G.powerShieldT = 0;
+  G.powerGhostT = 0;
+  G.powerUntargetableT = 0;
+  G.powerBursts = [];
+  G.playerEliminated = false;
+  G.pendingFastForward = false;
+  G.fastForwarding = false;
+  G.pointer = { x: G.player.x, y: G.player.y, active:false, lastMoveT: 0, suppressUntil: 0, isTouch: false };
+  G.keys = new Set();
+  feedEl.innerHTML = "";
+  spectatorBanner.classList.remove("show");
+  chipClass.innerHTML = '<span class="dot" style="background:'+hslStr(G.player.hsl)+'"></span><span>CLASS '+selectedNum+'</span>';
+  // reset HUD immediately — otherwise a "Play Again" match briefly shows the
+  // previous match's leftover timer (possibly red "low time") and kill count
+  // for the whole 3-2-1 countdown, until the first game tick overwrites it
+  hudTimer.textContent = "05:00";
+  hudTimer.classList.remove("low");
+  chipDown.textContent = "0 / " + NUM_CLASSES + " DOWN";
+  hudPoints.textContent = "0 PTS"; // this match's count, always starts fresh — the persistent total (G_PROGRESS.points) still accumulates in the background regardless, just isn't what's shown live here
+  hudPowerName.textContent = G.power.name;
+  hudPowerFill.style.width = "100%";
+  hudPower.classList.add("ready");
+  hudPower.title = G.power.desc;
+  chipZone.textContent = "ZONE " + ZONE_CYCLE + "s";
+  chipZone.classList.remove("zone-danger");
+  setCameraZoom(G.player.baseR); // baseR, not r — r can be temporarily modified by Bulk Up mid-match, baseR is the true unmodified class radius zoom should be based on
+  G.camera.x = G.player.x; G.camera.y = G.player.y; // snap, not smoothed — otherwise the view visibly pans in from the map center at match start
+  fitCanvas();
+  fitMinimap();
+  buildRail();
+  startCountdown();
+}
+
+function startCountdown(){
+  G.phase = "countdown";
+  countdownOverlay.hidden = false;
+  var seq = ["3","2","1","GO"];
+  var idx = 0;
+  function step(){
+    countdownNum.textContent = seq[idx];
+    countdownNum.style.animation = "none";
+    void countdownNum.offsetWidth;
+    countdownNum.style.animation = "";
+    idx++;
+    if(idx < seq.length){
+      setTimeout(step, 700);
+    } else {
+      setTimeout(function(){
+        countdownOverlay.hidden = true;
+        G.phase = "playing";
+        G.lastTs = null;
+        G.accumulator = 0;
+        G.simTime = 0;
+      }, 500);
+    }
+  }
+  step();
+}
+
+function endGame(){
+  if(G.phase==="ended") return;
+  G.phase = "ended";
+  computeScores();
+  showEndOverlay();
+}
+
+function computeScores(){
+  var m = G.eliminatedOrder.length;
+  var X = m-1;
+  var scoreOf = {};
+  G.eliminatedOrder.forEach(function(num, idx){ scoreOf[num] = idx; });
+  var survivors = G.entities.filter(function(e){ return e.alive; }).sort(function(a,b){ return b.num-a.num; });
+  survivors.forEach(function(e, idx){ scoreOf[e.num] = X+1+idx; });
+  G.finalScores = scoreOf;
+}
+
+function showEndOverlay(){
+  var score = G.finalScores[G.player.num];
+  var headline, sub;
+
+  // Rank shown in the headline MUST agree with the results table below —
+  // it used to come from G.finalScores (elimination order: "RANK 43")
+  // while the table sorts and numbers rows by points grabbed ("RANK 80"),
+  // so the same match could show two different rank numbers for the same
+  // player on the same screen. Computing it here from the identical
+  // points-based sort (see the table's own `order` build further down —
+  // duplicated up here rather than reordering the whole function, since
+  // the headline needs it before the table section currently starts)
+  // keeps the two in sync. "APEX MASS" stays tied to actually being the
+  // sole survivor (score===NUM_CLASSES is a real game-outcome condition,
+  // not a points one) — that branch never prints a rank number, so it
+  // doesn't need this.
+  var rankOrder = [];
+  for(var rk=0;rk<=NUM_CLASSES;rk++) rankOrder.push(rk);
+  rankOrder.sort(function(a,b){
+    var pa = G.pointsGrabbed[a]||0, pb = G.pointsGrabbed[b]||0;
+    if(pb !== pa) return pb-pa;
+    return G.finalScores[b]-G.finalScores[a];
+  });
+  var rank = rankOrder.indexOf(G.player.num)+1;
+
+  if(score===NUM_CLASSES){
+    headline = "APEX MASS — CLASS " + G.player.num + " TOOK THE FIELD";
+  } else if(G.player.alive){
+    headline = "CLASS " + G.player.num + " SURVIVED THE FIELD — RANK " + rank + " OF " + (NUM_CLASSES+1);
+  } else {
+    headline = "CLASS " + G.player.num + " WAS TAKEN — RANK " + rank + " OF " + (NUM_CLASSES+1);
+  }
+  sub = G.eliminatedOrder.length + " of " + (NUM_CLASSES+1) + " classes were eliminated this match.";
+
+  // Points were already awarded LIVE during the match, one at a time, as
+  // triangles got collected (resolveTrianglePickups) — nothing to award
+  // here anymore, just to report. maxKBefore comes from a snapshot taken
+  // at match start (G.pointsAtMatchStart, see initGame) rather than
+  // re-deriving it from G_PROGRESS.points now, since that value has
+  // already moved throughout the match — this is the only way to tell
+  // whether a class unlocked DURING this match versus before it.
+  var maxKBefore = maxClassForPoints(G.pointsAtMatchStart);
+  var maxKAfter = unlockedMaxClass();
+  var progressLine = "Collected " + G.trianglesCollected + " point" + (G.trianglesCollected===1?"":"s") + " this match (" + G_PROGRESS.points + " total).";
+  if(maxKAfter > maxKBefore){
+    progressLine += " CLASS " + maxKAfter + " UNLOCKED!";
+  } else if(maxKAfter < NUM_CLASSES){
+    progressLine += " " + (cumulativePointsForLevel(maxKAfter+1) - G_PROGRESS.points) + " points to unlock class " + (maxKAfter+1) + ".";
+  }
+  sub = progressLine + " " + sub;
+
+  document.getElementById("resultHeadline").textContent = headline;
+  document.getElementById("resultSub").textContent = sub;
+
+  // Same points-based order already computed above for the headline's own
+  // rank number — reused here so the table can't ever disagree with it.
+  var order = rankOrder;
+
+  var body = document.getElementById("resultsBody");
+  body.innerHTML = "";
+  var youRow = null;
+  order.forEach(function(num, i){
+    var ent = G.entities.filter(function(e){return e.num===num;})[0];
+    var tr = document.createElement("tr");
+    if(ent.isPlayer){ tr.className = "you"; youRow = tr; }
+    tr.innerHTML =
+      '<td class="rank">'+(i+1)+'</td>'+
+      '<td><span class="class-chip"><span class="dot" style="background:'+hslStr(ent.hsl)+'"></span>CLASS '+num+(ent.isPlayer?' (YOU)':'')+'</span></td>'+
+      '<td><span class="status-pill '+(ent.alive?'alive':'out')+'">'+(ent.alive?'Survived':'Eliminated')+'</span></td>'+
+      '<td class="score">'+(G.pointsGrabbed[num]||0)+'</td>';
+    body.appendChild(tr);
+  });
+  endOverlay.hidden = false;
+  // 101 rows no longer fit on screen at once — jump straight to where the
+  // player landed instead of leaving them to scroll and search for it.
+  // MUST run after unhiding: scrollIntoView on a row inside a still-
+  // `hidden` (display:none) overlay has no layout box to scroll to, so it
+  // silently no-ops — that's why this wasn't actually centering before.
+  if(youRow) youRow.scrollIntoView({ block: "center" });
+}
+
+/* ---------------- rail (leaderboard) ---------------- */
+function buildRail(){
+  railScroll.innerHTML = "";
+}
+function renderRail(){
+  // Points-grabbed leaderboard order (highest first) — G.pointsGrabbed is
+  // the same running per-entity tally the end-of-match results table
+  // reads (see showEndOverlay), so "who's ahead" is consistent between
+  // the live rail and the final dashboard. Purely points-based: an
+  // ELIMINATED entity that grabbed more points still ranks ABOVE an alive
+  // one that grabbed fewer — alive/dead is not a tiebreak priority, only
+  // shown as the OUT tag/dimming on the row itself. Ties (both usually at
+  // 0) fall back to class number ascending, just to keep row order stable
+  // frame to frame instead of jittering.
+  function byPoints(a,b){
+    var pa = G.pointsGrabbed[a.num]||0, pb = G.pointsGrabbed[b.num]||0;
+    if(pb !== pa) return pb-pa;
+    return a.num-b.num;
+  }
+  var ranked = G.entities.slice().sort(byPoints);
+  var aliveCount = ranked.filter(function(e){return e.alive;}).length;
+  var deadCount = ranked.length - aliveCount;
+
+  var html = '<div class="rail-group-label">Alive ('+aliveCount+') &middot; Eliminated ('+deadCount+')</div>';
+  ranked.forEach(function(e,i){
+    // Radius/speed stay on the entity even after elimination (it's just
+    // !alive, never deleted) — showing their last known R/S instead of
+    // swapping in an "OUT" placeholder keeps every row at the same 3-chip
+    // width, which is what actually keeps the columns aligned; the dead
+    // state is already conveyed by the row's own dimming/strikethrough.
+    html += '<div class="rail-row'+(e.alive?'':' dead')+(e.isPlayer?' you':'')+'">'+
+      '<span class="rank">#'+(i+1)+'</span>'+
+      '<span class="swatch" style="background:'+hslStr(e.hsl)+'"></span>'+
+      '<span class="num">'+e.num+'</span>'+
+      '<span class="stat">'+
+        '<span class="chip chip-p">P'+(G.pointsGrabbed[e.num]||0)+'</span>'+
+        '<span class="chip chip-r">R'+e.radiusUnit.toFixed(1)+'</span>'+
+        '<span class="chip chip-s">S'+e.speedUnit.toFixed(2)+'</span>'+
+      '</span>'+
+    '</div>';
+  });
+  railScroll.innerHTML = html;
+  // Keep the player's own row centered in the panel as their rank moves,
+  // same idea as the end-of-match table's youRow.scrollIntoView — this one
+  // re-runs every render (rank shifts live as points come in), but "auto"
+  // is a non-smooth snap rather than an animated scroll, so it doesn't
+  // fight or visibly jank against a player trying to look elsewhere.
+  var youRow = railScroll.querySelector(".rail-row.you");
+  if(youRow) youRow.scrollIntoView({ block: "center", behavior: "auto" });
+}
+
+/* ---------------- render ---------------- */
+// The arena is the one part of GRAVWELL that intentionally breaks from the
+// dark mission-control HUD around it (topbar/rail/overlays all stay dark —
+// see the top-of-file note on why this page has no light-theme branch:
+// that note is about the CHROME, not the play field). A light, whitish
+// world reads closer to agar.io itself and makes the now-more-saturated
+// mass colors (massHSL, above) and the landmark glyphs below actually pop,
+// versus sitting muted against near-black the way they used to.
+function drawArenaBg(viewX0, viewY0, viewX1, viewY1){
+  // The world is 300000x300000 now, not 1100x700 — looping grid lines across
+  // the WHOLE map every frame regardless of what's actually visible would
+  // be pure waste. Only draw what's in the current camera viewport,
+  // clamped to the map bounds.
+  var x0 = Math.max(0, viewX0), x1 = Math.min(WORLD.w, viewX1);
+  var y0 = Math.max(0, viewY0), y1 = Math.min(WORLD.h, viewY1);
+  // Anything the camera can see PAST the map edge (the viewport extends
+  // beyond WORLD bounds near any edge, and the viewport-margin at the top
+  // of render() adds more still) used to just be whatever pixels were left
+  // over from a previous frame — nothing painted that region at all. Fill
+  // the FULL (unclamped) viewport with a solid grey first so the boundary
+  // reads as a real edge, then the clamped in-bounds fill below paints
+  // over the actual playable area on top of it.
+  ctx.fillStyle = "#8a8f99";
+  ctx.fillRect(viewX0, viewY0, viewX1-viewX0, viewY1-viewY0);
+
+  // Anything inside WORLD bounds but outside the CURRENT walkable boundary
+  // (a former green zone that's since hardened — see clampPos/stepSimulation)
+  // is permanently dead ground: solid black, same as a real wall. Painted
+  // as the default for the whole map rect first; the clipped fill below
+  // only ever paints the light arena look over the part that's still
+  // actually playable, so black only ever shows through where nothing
+  // else got drawn over it.
+  ctx.fillStyle = "#0a0a0c";
+  ctx.fillRect(x0, y0, x1-x0, y1-y0);
+
+  ctx.save();
+  ctx.beginPath();
+  if(G.boundary){
+    ctx.ellipse(G.boundary.cx, G.boundary.cy, G.boundary.rx, G.boundary.ry, 0, 0, Math.PI*2);
+  } else {
+    ctx.rect(x0, y0, x1-x0, y1-y0);
+  }
+  ctx.clip();
+
+  ctx.fillStyle = "#fbf0f2";
+  ctx.fillRect(x0, y0, x1-x0, y1-y0);
+  ctx.strokeStyle = "rgba(15,23,42,0.32)";
+  ctx.lineWidth = 2.2/G.renderScale;
+  var step = 400;
+  var gx0 = Math.floor(x0/step)*step, gy0 = Math.floor(y0/step)*step;
+  for(var x=gx0; x<=x1; x+=step){
+    if(x<0||x>WORLD.w) continue;
+    ctx.beginPath(); ctx.moveTo(x,y0); ctx.lineTo(x,y1); ctx.stroke();
+  }
+  for(var y=gy0; y<=y1; y+=step){
+    if(y<0||y>WORLD.h) continue;
+    ctx.beginPath(); ctx.moveTo(x0,y); ctx.lineTo(x1,y); ctx.stroke();
+  }
+  ctx.restore();
+
+  // Boundary outline: WORLD's own rectangular edge before anything's
+  // hardened, the current (curved) boundary once it has.
+  ctx.beginPath();
+  if(G.boundary){
+    ctx.ellipse(G.boundary.cx, G.boundary.cy, G.boundary.rx, G.boundary.ry, 0, 0, Math.PI*2);
+  } else {
+    ctx.rect(1, 1, WORLD.w-2, WORLD.h-2);
+  }
+  ctx.strokeStyle = "rgba(13,148,136,0.55)";
+  ctx.lineWidth = 2/G.renderScale;
+  ctx.stroke();
+}
+
+function drawLandmarks(viewX0, viewY0, viewX1, viewY1){
+  if(!G.landmarks) return;
+  ctx.save();
+  ctx.strokeStyle = "rgba(99,102,241,0.6)";
+  ctx.fillStyle = "rgba(51,65,85,0.75)";
+  ctx.lineWidth = 1.5/G.renderScale;
+  ctx.font = "600 11px ui-monospace, 'SF Mono', Menlo, Consolas, monospace";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "alphabetic";
+  for(var i=0;i<G.landmarks.length;i++){
+    var lm = G.landmarks[i];
+    // same viewport-culling approach as entities below — most of ~1700
+    // landmarks are nowhere near the current view at any given moment
+    if(lm.x+lm.size<viewX0 || lm.x-lm.size>viewX1 || lm.y+lm.size<viewY0 || lm.y-lm.size>viewY1) continue;
+    ctx.save();
+    ctx.translate(lm.x, lm.y);
+    ctx.rotate(lm.rot);
+    var s = lm.size;
+    ctx.beginPath();
+    if(lm.kind==="diamond"){
+      ctx.moveTo(0,-s); ctx.lineTo(s,0); ctx.lineTo(0,s); ctx.lineTo(-s,0); ctx.closePath();
+    } else if(lm.kind==="ring"){
+      ctx.moveTo(s,0); ctx.arc(0,0,s,0,Math.PI*2);
+    } else { // cross
+      ctx.moveTo(-s,0); ctx.lineTo(s,0); ctx.moveTo(0,-s); ctx.lineTo(0,s);
+    }
+    ctx.stroke();
+    ctx.restore();
+    ctx.fillText(lm.tag, lm.x, lm.y+lm.size+13);
+  }
+  ctx.restore();
+}
+
+// Gold hexagons, distinct from every other shape/color already in play
+// (landmarks are indigo diamonds/rings/crosses, zones are red/green,
+// entities are the mass-color gradient) — a color that reads as "pick
+// this up" and nothing else on the field. The exact bonus each one grants
+// is labeled underneath so there's a reason to prefer a nearby +0.05 over
+// a +0.01, not just "grab whichever's closest."
+function drawSpeedBonuses(viewX0, viewY0, viewX1, viewY1){
+  if(!G.speedBonuses) return;
+  ctx.save();
+  // Two-line label so the pickup is unambiguous at a glance — the bold
+  // number reads first, "SPEED" underneath removes any doubt about what
+  // it does without having to already know the color/shape convention.
+  // Drawn in its own translate-only save/restore, separate from the
+  // shape's rotate, so the text always stays upright even though the
+  // hexagon itself spins to a random angle.
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  for(var i=0;i<G.speedBonuses.length;i++){
+    var hex = G.speedBonuses[i];
+    if(hex.x+hex.size<viewX0 || hex.x-hex.size>viewX1 || hex.y+hex.size<viewY0 || hex.y-hex.size>viewY1) continue;
+    ctx.save();
+    ctx.translate(hex.x, hex.y);
+    ctx.rotate(hex.rot);
+    var s = hex.size;
+    ctx.beginPath();
+    for(var side=0; side<6; side++){
+      var ang = side*Math.PI/3;
+      var px = Math.cos(ang)*s, py = Math.sin(ang)*s;
+      if(side===0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+    }
+    ctx.closePath();
+    ctx.shadowColor = "rgba(245,197,24,0.85)";
+    ctx.shadowBlur = 16;
+    ctx.fillStyle = "rgba(245,197,24,0.30)";
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.lineWidth = 5/G.renderScale;
+    ctx.strokeStyle = "rgba(217,164,6,0.9)";
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.save();
+    ctx.translate(hex.x, hex.y);
+    ctx.fillStyle = "rgba(120,88,0,0.95)";
+    ctx.font = "bold 40px ui-monospace, 'SF Mono', Menlo, Consolas, monospace";
+    ctx.fillText("+"+hex.bonus.toFixed(2), 0, -16);
+    ctx.font = "bold 26px ui-monospace, 'SF Mono', Menlo, Consolas, monospace";
+    ctx.fillText("SPEED", 0, 20);
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+function drawTriangles(viewX0, viewY0, viewX1, viewY1){
+  if(!G.triangles) return;
+  ctx.save();
+  // Violet — the earlier blue read too close to the arena's own accents
+  // (minimap, some HUD chrome); violet doesn't collide with anything else
+  // on the field (gold hexagons, red/green zone, indigo landmarks, orange
+  // player ring). Same two-line label + upright-text approach as the
+  // speed hexagons above.
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  for(var i=0;i<G.triangles.length;i++){
+    var tri = G.triangles[i];
+    if(tri.collected) continue;
+    if(tri.x+tri.size<viewX0 || tri.x-tri.size>viewX1 || tri.y+tri.size<viewY0 || tri.y-tri.size>viewY1) continue;
+    ctx.save();
+    ctx.translate(tri.x, tri.y);
+    ctx.rotate(tri.rot);
+    var s = tri.size;
+    ctx.beginPath();
+    for(var side=0; side<3; side++){
+      var ang = side*(Math.PI*2/3) - Math.PI/2; // first vertex points "up" before rotation
+      var px = Math.cos(ang)*s, py = Math.sin(ang)*s;
+      if(side===0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+    }
+    ctx.closePath();
+    ctx.shadowColor = "rgba(139,92,246,0.85)";
+    ctx.shadowBlur = 16;
+    ctx.fillStyle = "rgba(124,58,237,0.30)";
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.lineWidth = 5/G.renderScale;
+    ctx.strokeStyle = "rgba(91,33,182,0.9)";
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.save();
+    ctx.translate(tri.x, tri.y); // for an EQUILATERAL triangle centroid = incenter, so the origin is already the right spot for the label — no offset needed
+    ctx.fillStyle = "rgba(59,7,100,0.95)";
+    // The payout is (grabber's own class)+1, a different number for every
+    // class that could pick this same triangle up — but showing the HUMAN
+    // PLAYER's own number here (G.player.num+1) is what's actually useful
+    // to read at a glance while playing, even though an AI grabbing the
+    // same triangle would get a different amount. AI pickups still show
+    // their own true amount via the floating "+N" popup at grab time (see
+    // drawPointPopups) — this in-world label is a player-facing preview,
+    // not a universal truth for whoever gets there first.
+    ctx.font = "bold 30px ui-monospace, 'SF Mono', Menlo, Consolas, monospace";
+    ctx.fillText("+"+((G.player?G.player.num:0)+1), 0, -12);
+    ctx.font = "bold 19px ui-monospace, 'SF Mono', Menlo, Consolas, monospace";
+    ctx.fillText("POINTS", 0, 14);
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+function drawEntity(e){
+  ctx.save();
+  // Ghost Step reads as partial translucency on the player's own circle —
+  // a genuinely different visual state (not just another colored ring),
+  // matching that it's a genuinely different physics state (passing
+  // through the boundary).
+  if(e.isPlayer && G.powerGhostT > 0) ctx.globalAlpha = 0.45;
+
+  var grad = ctx.createRadialGradient(e.x-e.r*0.32, e.y-e.r*0.36, e.r*0.08, e.x, e.y, e.r);
+  grad.addColorStop(0, hslStr(e.hsl, Math.min(78, e.hsl.l+16)));
+  grad.addColorStop(1, hslStr(e.hsl, Math.max(30, e.hsl.l-8)));
+  ctx.beginPath();
+  ctx.arc(e.x, e.y, e.r, 0, Math.PI*2);
+  ctx.fillStyle = grad;
+  ctx.fill();
+  ctx.lineWidth = 1.5/G.renderScale;
+  ctx.strokeStyle = "rgba(0,0,0,0.35)";
+  ctx.stroke();
+
+  if(e.isPlayer){
+    ctx.beginPath();
+    ctx.arc(e.x, e.y, e.r+6, 0, Math.PI*2);
+    ctx.setLineDash([6,5]);
+    ctx.lineWidth = 2/G.renderScale;
+    ctx.strokeStyle = "#ff6a3d";
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  if(e.isPlayer && G.powerShieldT > 0){
+    // Bubble Shield — a distinct glowing ring, well outside the normal
+    // orange player-marker ring above so the two are never confused for
+    // each other; the shield is a TEMPORARY power state, not "this is you."
+    ctx.beginPath();
+    ctx.arc(e.x, e.y, e.r+14, 0, Math.PI*2);
+    ctx.lineWidth = 4/G.renderScale;
+    ctx.strokeStyle = "#2563eb";
+    ctx.shadowColor = "#2563eb";
+    ctx.shadowBlur = 14;
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+  }
+
+  if(e.slowT > 0){
+    // Slow Field's target — any entity, not just the player, since AI can
+    // be caught in it too. A few short dashes rather than a solid ring so
+    // it doesn't get confused for the dwell-eating ring below (that one's
+    // a solid sweep) or the shield ring above (that one's a full circle).
+    ctx.beginPath();
+    ctx.arc(e.x, e.y, e.r+10, 0, Math.PI*2);
+    ctx.setLineDash([3,6]);
+    ctx.lineWidth = 3/G.renderScale;
+    ctx.strokeStyle = "#94a3b8";
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  if(e.dwellT > 0){
+    // being eaten isn't instant anymore — this ring fills in as the overlap
+    // holds, so a threatened circle (the player included) can see exactly
+    // how much longer it has to break away before the kill actually lands
+    var progress = Math.min(1, e.dwellT/EAT_DWELL_TIME);
+    ctx.beginPath();
+    ctx.arc(e.x, e.y, e.r+3, -Math.PI/2, -Math.PI/2 + Math.PI*2*progress);
+    ctx.lineWidth = 3/G.renderScale;
+    ctx.strokeStyle = "#ff4f6d";
+    ctx.stroke();
+  }
+
+  ctx.fillStyle = "rgba(6,8,16,0.55)";
+  ctx.font = "700 " + Math.max(10, e.r*0.85) + "px Orbitron, sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(String(e.num), e.x+1, e.y+2);
+  ctx.fillStyle = "#f5f7ff";
+  ctx.fillText(String(e.num), e.x, e.y);
+  ctx.restore();
+}
+
+function drawPoofs(viewX0, viewY0, viewX1, viewY1){
+  G.poofs.forEach(function(p){
+    if(p.x<viewX0 || p.x>viewX1 || p.y<viewY0 || p.y>viewY1) return;
+    var t = p.t/p.dur;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r0*(1+t*0.9), 0, Math.PI*2);
+    ctx.lineWidth = 3/G.renderScale;
+    ctx.strokeStyle = hslStr(p.hsl, undefined, 1-t);
+    ctx.stroke();
+  });
+}
+// Floating "+1" shown right over the number on whoever just grabbed a
+// triangle (player or AI) — rises and fades over its lifetime. Sized off
+// the entity's OWN radius (r0, captured at pickup time) rather than a
+// fixed pixel size, same reasoning as the entity number label just above:
+// a fixed size would read fine on class 0 and be invisible next to class
+// 100's on-screen footprint, or vice versa.
+function drawPointPopups(viewX0, viewY0, viewX1, viewY1){
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  G.pointPopups.forEach(function(p){
+    if(p.x<viewX0 || p.x>viewX1 || p.y<viewY0 || p.y>viewY1) return;
+    var t = p.t/p.dur;
+    var rise = p.r0*0.9 + t*p.r0*1.4;
+    var alpha = 1-t;
+    // Speed hexagon grabs use the SAME dark amber drawSpeedBonuses already
+    // uses for the hexagon's own in-world label (rgba(120,88,0)), not the
+    // hexagon's brighter gold fill/shadow color — that gold reads fine on
+    // the dark HUD chrome but washes out against this light arena
+    // background (see drawArenaBg), same contrast problem the in-world
+    // label was already deliberately built to avoid. Everything else
+    // (triangle grabs, kill-transfer points) keeps the violet points look.
+    ctx.fillStyle = p.kind==="speed" ? "rgba(120,88,0,"+alpha.toFixed(3)+")" : "rgba(124,58,237,"+alpha.toFixed(3)+")";
+    ctx.font = "800 " + Math.max(56, p.r0*2.4) + "px ui-monospace, 'SF Mono', Menlo, Consolas, monospace"; // 4x the old Math.max(14, p.r0*0.6)
+    ctx.fillText("+"+p.amount+(p.kind==="speed"?" SPD":""), p.x, p.y - rise);
+  });
+}
+
+// Red fill is painted as the CURRENT walkable boundary MINUS the green
+// ellipse (evenodd winding) — not the full map rect minus green, since
+// anything already outside the boundary is hardened black (drawArenaBg),
+// not red; red only ever means "walkable this cycle, but not safe." Nor is
+// it a full-shape red tint with green painted over it — stacking two
+// translucent fills on the overlap would double-tint the safe area into a
+// muddy color instead of a clean green. This way red and green never
+// overlap: each pixel gets exactly one tint.
+function drawZone(x0, y0, x1, y1){
+  var zone = G.zone;
+  if(!zone) return;
+  // Blood-red, not a pale pink wash — a dark, saturated red (#8b0000-ish)
+  // at real opacity so the danger zone reads as genuinely threatening
+  // rather than a faint tint easy to miss against the light arena floor.
+  ctx.save();
+  ctx.beginPath();
+  if(G.boundary){
+    ctx.ellipse(G.boundary.cx, G.boundary.cy, G.boundary.rx, G.boundary.ry, 0, 0, Math.PI*2);
+  } else {
+    ctx.rect(x0, y0, x1-x0, y1-y0);
+  }
+  ctx.ellipse(zone.cx, zone.cy, zone.rx, zone.ry, 0, 0, Math.PI*2);
+  ctx.fillStyle = "rgba(139,0,0,0.42)";
+  ctx.fill("evenodd");
+  ctx.restore();
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.ellipse(zone.cx, zone.cy, zone.rx, zone.ry, 0, 0, Math.PI*2);
+  ctx.fillStyle = "rgba(16,163,74,0.12)";
+  ctx.fill();
+  ctx.lineWidth = 3/G.renderScale;
+  ctx.strokeStyle = "rgba(21,128,61,0.75)";
+  ctx.stroke();
+  ctx.restore();
+}
+
+function render(){
+  ctx.save();
+  var camX = G.camera.x, camY = G.camera.y;
+  ctx.setTransform(G.renderScale, 0, 0, G.renderScale,
+    canvas.width/2 - camX*G.renderScale, canvas.height/2 - camY*G.renderScale);
+
+  var viewW = G.camera.viewHalfWidth*2;
+  var viewH = viewW * (canvas.height/canvas.width || 1);
+  var viewX0 = camX-viewW/2-100, viewX1 = camX+viewW/2+100;
+  var viewY0 = camY-viewH/2-100, viewY1 = camY+viewH/2+100;
+  drawArenaBg(viewX0, viewY0, viewX1, viewY1);
+  drawZone(Math.max(0,viewX0), Math.max(0,viewY0), Math.min(WORLD.w,viewX1), Math.min(WORLD.h,viewY1));
+  drawLandmarks(viewX0, viewY0, viewX1, viewY1);
+  drawSpeedBonuses(viewX0, viewY0, viewX1, viewY1);
+  drawTriangles(viewX0, viewY0, viewX1, viewY1);
+
+  if(G.entities){
+    var sorted = G.entities.slice().sort(function(a,b){ return b.r-a.r; });
+    sorted.forEach(function(e){
+      if(!e.alive) return;
+      // a NaN/Infinite position anywhere upstream (a future bug, a browser
+      // quirk, whatever) must not silently corrupt this entity forever or
+      // — far worse — throw mid-loop and stop every entity drawn after it.
+      // createRadialGradient throws on a non-finite radius/coordinate, and
+      // requestAnimationFrame(tick) is scheduled at the very end of tick(),
+      // so one uncaught throw here permanently freezes the whole game.
+      if(!isFinite(e.x) || !isFinite(e.y) || !isFinite(e.r)){
+        console.warn("GRAVWELL: skipped drawing class " + e.num + " — non-finite position/radius", e.x, e.y, e.r);
+        return;
+      }
+      // With up to 101 entities scattered across a 300000x300000 map, most
+      // are nowhere near the current view — skip anything that couldn't
+      // possibly intersect the viewport (with its own radius as margin).
+      if(e.x+e.r<viewX0 || e.x-e.r>viewX1 || e.y+e.r<viewY0 || e.y-e.r>viewY1) return;
+      drawEntity(e);
+    });
+    drawPoofs(viewX0, viewY0, viewX1, viewY1);
+    drawPointPopups(viewX0, viewY0, viewX1, viewY1);
+    drawPowerBursts(viewX0, viewY0, viewX1, viewY1);
+  }
+  ctx.restore();
+}
+
+// A PUBG-style corner minimap: the WHOLE world scaled down to a fixed
+// small panel, not a viewport into it — orientation at a glance (where's
+// the safe zone, where am I in it, how much of the map is my camera
+// actually showing) without having to zoom the real camera out to see it.
+// Deliberately does NOT plot other entities — that would hand out free
+// tracking intel real agar.io/PUBG don't give you either; only the zone
+// and your own position are map-wide knowledge here.
+function renderMinimap(){
+  var w = minimap.width, h = minimap.height;
+  if(!w || !h) return;
+  var sx = w/WORLD.w, sy = h/WORLD.h;
+  mctx.clearRect(0, 0, w, h);
+
+  // Same hardened-black-outside-the-boundary treatment as the main arena
+  // (drawArenaBg) — black fills the whole panel as the default, the light
+  // arena look only ever paints over the part that's still walkable.
+  mctx.fillStyle = "#0a0a0c";
+  mctx.fillRect(0, 0, w, h);
+  mctx.save();
+  mctx.beginPath();
+  if(G.boundary){
+    mctx.ellipse(G.boundary.cx*sx, G.boundary.cy*sy, G.boundary.rx*sx, G.boundary.ry*sy, 0, 0, Math.PI*2);
+  } else {
+    mctx.rect(0, 0, w, h);
+  }
+  mctx.clip();
+  mctx.fillStyle = "#fbf0f2";
+  mctx.fillRect(0, 0, w, h);
+  mctx.restore();
+
+  if(G.zone){
+    var zone = G.zone;
+    mctx.save();
+    mctx.beginPath();
+    if(G.boundary){
+      mctx.ellipse(G.boundary.cx*sx, G.boundary.cy*sy, G.boundary.rx*sx, G.boundary.ry*sy, 0, 0, Math.PI*2);
+    } else {
+      mctx.rect(0, 0, w, h);
+    }
+    mctx.ellipse(zone.cx*sx, zone.cy*sy, zone.rx*sx, zone.ry*sy, 0, 0, Math.PI*2);
+    mctx.fillStyle = "rgba(139,0,0,0.6)"; // blood red, matching the main arena's darker fill
+    mctx.fill("evenodd");
+    mctx.restore();
+    mctx.beginPath();
+    mctx.ellipse(zone.cx*sx, zone.cy*sy, zone.rx*sx, zone.ry*sy, 0, 0, Math.PI*2);
+    mctx.fillStyle = "rgba(16,163,74,0.3)";
+    mctx.fill();
+    mctx.lineWidth = 1;
+    mctx.strokeStyle = "rgba(21,128,61,0.9)";
+    mctx.stroke();
+  }
+
+  mctx.strokeStyle = "rgba(15,23,42,0.5)";
+  mctx.lineWidth = 1;
+  mctx.strokeRect(0.5, 0.5, w-1, h-1);
+
+  // the same viewport rect render() computed this frame, scaled down —
+  // shows how much of the map the main view is actually covering right now
+  if(G.camera){
+    var viewW = G.camera.viewHalfWidth*2;
+    var viewH = viewW * (canvas.height/canvas.width || 1);
+    mctx.strokeStyle = "rgba(15,23,42,0.85)";
+    mctx.lineWidth = 1;
+    mctx.strokeRect(
+      (G.camera.x-viewW/2)*sx, (G.camera.y-viewH/2)*sy,
+      viewW*sx, viewH*sy
+    );
+  }
+
+  if(G.player && G.player.alive){
+    var px = G.player.x*sx, py = G.player.y*sy;
+    // A plain 3px dot got lost against both the light ground and the new
+    // darker red — a soft glow (shadowBlur) plus a bigger, ringed marker
+    // keeps it findable at a glance against either background, which is
+    // the whole point of a "you are here" mark.
+    mctx.save();
+    mctx.shadowColor = "rgba(255,106,61,0.95)";
+    mctx.shadowBlur = 7;
+    mctx.beginPath();
+    mctx.arc(px, py, 5, 0, Math.PI*2);
+    mctx.fillStyle = "#ff6a3d";
+    mctx.fill();
+    mctx.restore();
+    mctx.lineWidth = 1.5;
+    mctx.strokeStyle = "#ffffff";
+    mctx.stroke();
+    // a second, larger ring so the marker still reads even at a glance /
+    // small size, distinct from every other mark on the minimap
+    mctx.beginPath();
+    mctx.arc(px, py, 8, 0, Math.PI*2);
+    mctx.lineWidth = 1.5;
+    mctx.strokeStyle = "rgba(255,106,61,0.55)";
+    mctx.stroke();
+  }
+}
+
+function renderHUD(){
+  var t = Math.max(0, G.timeLeft);
+  var mm = Math.floor(t/60), ss = Math.floor(t%60);
+  hudTimer.textContent = (mm<10?"0":"")+mm+":"+(ss<10?"0":"")+ss;
+  hudTimer.classList.toggle("low", t<=20);
+  chipDown.textContent = G.eliminatedOrder.length + " / " + NUM_CLASSES + " DOWN";
+  hudPoints.textContent = G.trianglesCollected + " PTS"; // THIS MATCH's count only, starts at 0 — the persistent lifetime total (G_PROGRESS.points) keeps accumulating in the background regardless, reported at match end
+
+  if(G.power){
+    var ready = G.powerCooldownLeft<=0;
+    hudPower.classList.toggle("ready", ready);
+    hudPowerFill.style.width = (100*(1 - G.powerCooldownLeft/Math.max(1,G.power.cooldown))) + "%";
+    hudPowerName.textContent = G.power.name + (ready ? " • READY" : " • " + G.powerCooldownLeft.toFixed(1) + "s");
+  }
+
+  if(G.zone){
+    var nextTick = (G.zone.phaseIndex+1)*ZONE_CYCLE;
+    var zoneT = Math.max(0, Math.ceil(nextTick - G.simTime));
+    chipZone.textContent = "ZONE " + zoneT + "s";
+    var playerInRed = G.player && G.player.alive && !pointInZone(G.player.x, G.player.y, G.zone);
+    chipZone.classList.toggle("zone-danger", playerInRed);
+  }
+}
+
+/* ---------------- main loop ---------------- */
+// Fixed timestep: the simulation always advances in exact FIXED_DT slices,
+// completely decoupled from the display's actual refresh rate. Before this,
+// dt was however much real time had passed since the last requestAnimation-
+// Frame callback — meaning the match ran a genuinely different number of
+// (slightly different-sized) physics steps on a 30Hz, 60Hz, or 144Hz
+// screen. Movement itself was already speed*dt, so avg speed over a full
+// second came out the same everywhere, but the exact path an entity took
+// through a turn — and, in the corner cases this session dug up, whether a
+// chase converges or a stuck-check window lines up — could differ frame-
+// rate to frame-rate, since Euler integration accumulates more error the
+// bigger each individual step is. A fixed step makes the simulation itself
+// deterministic: the same wall-clock duration always produces the same
+// physics regardless of monitor. The accumulator below stores whatever
+// leftover real time didn't divide evenly into a full step and carries it
+// into the next rendered frame, so nothing is lost or double-counted; a
+// slow frame (e.g. a backgrounded tab) runs several catch-up steps rather
+// than one huge one, capped so it can't spiral into running forever.
+var FIXED_DT = 1/60;
+var MAX_STEPS_PER_FRAME = 8;
+
+// Smoothly re-centers the camera on the player each step. Exponential decay
+// rather than a fixed-fraction lerp so the follow speed is genuinely frame-
+// rate independent (matters here since dt is always exactly FIXED_DT, but
+// keeping the formula correct on principle rather than relying on that).
+// Only follows while the player is alive — the moment they're eliminated
+// the match gets fast-forwarded straight to results, so there's no "camera
+// drifts to watch AI" case to handle.
+function updateCamera(dt){
+  if(!G.player || !G.player.alive) return;
+  var f = 1 - Math.exp(-6*dt);
+  G.camera.x += (G.player.x - G.camera.x)*f;
+  G.camera.y += (G.player.y - G.camera.y)*f;
+}
+
+function stepSimulation(dt, t){
+  G.timeLeft = Math.max(0, G.timeLeft-dt);
+  // t is simTime as of the START of this step, so this fires on the first
+  // step where t has actually reached the next ZONE_CYCLE boundary — kill
+  // anyone outside the zone that's been active for the cycle that just
+  // ended, using their positions as of the end of the PREVIOUS step (this
+  // step's movement hasn't run yet). The zone that just expired then
+  // HARDENS into G.boundary — everyone still alive is guaranteed to
+  // already be inside it (anyone who wasn't just died above), so nobody
+  // gets trapped outside their own new walkable limit — and the next
+  // zone is rolled from INSIDE that boundary, not from the whole map.
+  var currentPhase = Math.floor(t/ZONE_CYCLE);
+  if(G.zone && currentPhase > G.zone.phaseIndex){
+    resolveZoneKills(G.zone);
+    G.boundary = G.zone;
+    G.zone = randomZoneInEllipse(G.boundary, ZONE_GREEN_FRACTION*Math.PI*G.boundary.rx*G.boundary.ry);
+    G.zone.phaseIndex = currentPhase;
+  }
+  for(var i=0;i<G.entities.length;i++){
+    var e = G.entities[i];
+    if(!e.alive) continue;
+    if(e.isPlayer){ if(!G.playerEliminated) updatePlayer(e, dt); }
+    else updateAI(e, dt, t);
+  }
+  resolveEating(dt);
+  resolveSpeedBonusPickups();
+  resolveTrianglePickups();
+  updatePlayerPower(dt);
+  updatePoofs(dt);
+  updatePointPopups(dt);
+  updateCamera(dt);
+  var aliveCount = G.entities.filter(function(e){return e.alive;}).length;
+  if(G.timeLeft<=0){
+    // Match clock just ran out — one last zone judgment: running out the
+    // timer while sitting in the red zone doesn't save you. This uses
+    // whatever zone is CURRENTLY active, whatever point it's at in its own
+    // 30s cycle (not necessarily a cycle boundary) — a one-time final
+    // check on top of the periodic ZONE_CYCLE ones above, not another
+    // scheduled cycle transition, and it never rolls a new zone afterward
+    // since the match is over regardless.
+    if(G.zone) resolveZoneKills(G.zone);
+    aliveCount = G.entities.filter(function(e){return e.alive;}).length;
+  }
+  if(G.timeLeft<=0 || aliveCount<=1) endGame();
+}
+
+// Once the player is out, there's no reason to keep playing the rest of the
+// match out in real time for an empty chair — run the remaining match to
+// completion in a tight loop (same fixed steps as normal, just not waited
+// on or rendered in between) and land straight on the results. endGame()
+// flips G.phase away from "playing" the instant a real end condition is
+// hit, which is what stops this loop — the guard below only exists so a
+// bug elsewhere could never turn this into an infinite loop.
+// At 101 entities each step costs enough (~0.3ms, mostly the O(n²) nearest-
+// predator/prey and pairwise-overlap scans) that simulating a full
+// remaining match (up to 10,800 steps) in one blocking loop would run
+// ~3.4s straight through with zero chance for the browser to paint a
+// frame — a hard freeze, and long enough to risk a "page unresponsive"
+// prompt. Chunking it with a setTimeout between batches doesn't make the
+// total simulation any faster, but it means the tab stays alive and
+// responsive the whole time instead of hanging.
+var FF_CHUNK_STEPS = 200;
+function fastForwardToEnd(){
+  G.fastForwarding = true;
+  var guard = 0, maxSteps = Math.ceil(GAME_DURATION/FIXED_DT) + 60;
+  function runChunk(){
+    var stepsThisChunk = 0;
+    while(G.phase==="playing" && guard < maxSteps && stepsThisChunk < FF_CHUNK_STEPS){
+      stepSimulation(FIXED_DT, G.simTime);
+      G.simTime += FIXED_DT;
+      guard++; stepsThisChunk++;
+    }
+    if(G.phase==="playing" && guard < maxSteps){
+      setTimeout(runChunk, 0);
+    } else {
+      G.fastForwarding = false;
+    }
+  }
+  runChunk();
+}
+
+function tick(ts){
+  // requestAnimationFrame(tick) is scheduled at the bottom of this function,
+  // so any uncaught throw anywhere in a frame permanently kills the game —
+  // it silently stops rendering/updating with no way to recover short of a
+  // reload. That's exactly what the dt=0 velocity bug above did. The fix for
+  // that specific bug is upstream; this try/catch is the backstop so no
+  // *future* bug can do the same thing — worst case, one frame is skipped
+  // and logged instead of the whole match freezing.
+  try{
+    if(G.phase==="playing"){
+      if(G.lastTs===null) G.lastTs = ts;
+      var frameTime = (ts-G.lastTs)/1000;
+      G.lastTs = ts;
+      // A large gap here isn't always a single clean pause-and-resume — a
+      // backgrounded tab can still get throttled rAF calls (browser-
+      // dependent, roughly ~1/s rather than fully zero), each reporting a
+      // frameTime around a second. Discarding any SINGLE gap over 0.25s
+      // (below) stops that one-off case, but proved NOT sufficient on its
+      // own — confirmed live via the debug panel: after regaining focus,
+      // the browser kept calling tick() at a throttled ~3fps for several
+      // seconds straight, each individual frameTime a shade OVER 0.25s
+      // (0.27-0.32s, all discarded, correctly) — but plenty of real
+      // matches also throttle at a rate that stays just UNDER 0.25s per
+      // frame, which never trips the discard at all, while still
+      // outpacing MAX_STEPS_PER_FRAME's drain rate (~0.133s/frame). Long
+      // enough at that rate and the accumulator genuinely reaches multiple
+      // seconds of real backlog, confirmed directly (accumulator=2.083 in
+      // a captured debug snapshot) — which then drains in one fast burst
+      // of many steps back-to-back, each reading current input/pointer
+      // state at that instant, compounding into a large, sudden
+      // displacement. Discarding single big gaps can't catch a slow
+      // accumulation from many medium ones, so the accumulator itself is
+      // now hard-capped to whatever one frame can actually drain — there
+      // is structurally no way for it to ever hold a backlog above that,
+      // regardless of how many frames of whatever size preceded it.
+      if(frameTime > 0.25) frameTime = 0;
+      G.accumulator += frameTime;
+      var maxAccumulator = FIXED_DT*MAX_STEPS_PER_FRAME;
+      if(G.accumulator > maxAccumulator) G.accumulator = maxAccumulator;
+
+      // while an async fast-forward is chunking through the rest of the
+      // match in the background, the normal per-frame stepping below must
+      // stay paused — otherwise both would be advancing G.simTime at once
+      if(!G.fastForwarding){
+        var steps = 0;
+        while(G.accumulator >= FIXED_DT && steps < MAX_STEPS_PER_FRAME && G.phase==="playing"){
+          stepSimulation(FIXED_DT, G.simTime);
+          G.simTime += FIXED_DT;
+          G.accumulator -= FIXED_DT;
+          steps++;
+        }
+        if(G.pendingFastForward){
+          G.pendingFastForward = false;
+          fastForwardToEnd();
+        }
+      }
+      renderHUD();
+      if(ts-G.lastRailTs > 220){ renderRail(); G.lastRailTs = ts; }
+    } else {
+      updatePoofs(1/60);
+      updatePointPopups(1/60);
+      updatePowerBursts(1/60);
+    }
+    render();
+    renderMinimap();
+  } catch(err){
+    console.error("GRAVWELL: frame error (game keeps running):", err);
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+})();
+</script>
+
+</body>
+
+</html>
