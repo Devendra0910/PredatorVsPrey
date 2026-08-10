@@ -2127,23 +2127,15 @@ function pushFeed(text){
 // WORLD's own aspect ratio — with a camera in play, what's on screen is a
 // VIEWPORT into the world, not the whole map, so the viewport should match
 // the canvas's shape, not the map's.
-// Mobile shows MORE of the world than desktop, not less — the opposite
-// of an earlier attempt here that zoomed IN on small screens to fix
-// characters rendering too small. That traded one problem for a worse
-// one, by explicit direction after asking: on a small screen where
-// precise reaction is already harder, seeing less of your surroundings
-// (nearby threats/prey) costs more than a smaller character does.
-// MOBILE_ZOOM_REF_WIDTH matches the CSS mobile breakpoint (same "is this
-// actually a phone" threshold the stacked layout switches on); above it,
-// factor is 1 (a no-op), so desktop sizing is completely unchanged.
-// Went 4x area (linear factor 2) -> 2x area (linear factor sqrt(2)) ->
-// now sqrt(2)x area, each step requested after the last still felt like
-// too much. Since area is the SQUARE of the linear factor, area=sqrt(2)
-// needs linear factor = sqrt(sqrt(2)) = 2^(1/4) ≈ 1.189 — the pattern
-// (halve the area multiplier, take its square root for the linear
-// factor) is the same relationship each time, not a new formula.
+// Mobile-vs-desktop zoom area went 4x -> 2x -> sqrt(2)x -> now 1x, i.e.
+// no extra mobile zoom-out at all: same world-space span as desktop,
+// full stop. Left as an explicit factor of 1 (not deleted, along with
+// the ternary below and MOBILE_ZOOM_REF_WIDTH) rather than removing the
+// mechanism, since every prior step in this back-and-forth was a one-
+// constant change — keeping the machinery in place means the next
+// adjustment, if any, stays that cheap too.
 var MOBILE_ZOOM_REF_WIDTH = 760;
-var MOBILE_ZOOM_OUT_FACTOR = Math.pow(2, 0.25); // linear factor for sqrt(2)x visible area — see comment above
+var MOBILE_ZOOM_OUT_FACTOR = 1;
 function fitCanvas(){
   var rect = arenaFrame.getBoundingClientRect();
   var pad = 10;
