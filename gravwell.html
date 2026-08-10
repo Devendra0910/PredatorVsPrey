@@ -2127,15 +2127,17 @@ function pushFeed(text){
 // WORLD's own aspect ratio — with a camera in play, what's on screen is a
 // VIEWPORT into the world, not the whole map, so the viewport should match
 // the canvas's shape, not the map's.
-// Mobile-vs-desktop zoom area went 4x -> 2x -> sqrt(2)x -> now 1x, i.e.
-// no extra mobile zoom-out at all: same world-space span as desktop,
-// full stop. Left as an explicit factor of 1 (not deleted, along with
-// the ternary below and MOBILE_ZOOM_REF_WIDTH) rather than removing the
-// mechanism, since every prior step in this back-and-forth was a one-
-// constant change — keeping the machinery in place means the next
-// adjustment, if any, stays that cheap too.
+// Mobile-vs-desktop zoom area went 4x -> 2x -> sqrt(2)x -> 1x (same as
+// desktop) -> and now REVERSES direction entirely: at 1x, the player's
+// own number label was still reported too small to read, so this goes
+// below 1 for the first time — an actual zoom IN on mobile (less world
+// shown, everything on screen bigger), the opposite of every step before
+// it. Renamed from MOBILE_ZOOM_OUT_FACTOR since "zoom out" no longer
+// describes a factor under 1; the mechanism itself (this constant, the
+// ternary below, MOBILE_ZOOM_REF_WIDTH) is unchanged, just relabeled to
+// stay accurate in either direction.
 var MOBILE_ZOOM_REF_WIDTH = 760;
-var MOBILE_ZOOM_OUT_FACTOR = 1;
+var MOBILE_ZOOM_FACTOR = 0.7; // <1 = zoom in (bigger on screen), >1 = zoom out (more world visible)
 function fitCanvas(){
   var rect = arenaFrame.getBoundingClientRect();
   var pad = 10;
@@ -2153,7 +2155,7 @@ function fitCanvas(){
   // available right now — a phone rotated mid-match gets re-corrected
   // immediately, not left with whatever zoom the match happened to start at.
   if(G.camera.baseViewHalfWidth){
-    var zoomFactor = cssW <= MOBILE_ZOOM_REF_WIDTH ? MOBILE_ZOOM_OUT_FACTOR : 1;
+    var zoomFactor = cssW <= MOBILE_ZOOM_REF_WIDTH ? MOBILE_ZOOM_FACTOR : 1;
     G.camera.viewHalfWidth = G.camera.baseViewHalfWidth * zoomFactor;
   }
   G.renderScale = canvas.width / (G.camera.viewHalfWidth*2);
